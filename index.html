@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicky's Spanish Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+        body { font-family: 'Fredoka', sans-serif; }
+        .card-pop { transition: transform 0.2s; }
+        .card-pop:hover { transform: scale(1.02); }
+        .btn-tap:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="bg-amber-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-orange-400 text-white py-6 px-4 shadow-md text-center rounded-b-[3rem]">
+        <h1 class="text-3xl font-bold">🌟 ¡A practicar, Nicky! 🌟</h1>
+        <p class="mt-2 text-orange-100 uppercase tracking-widest font-semibold">Nuevos Verbos en Español Latino</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- Tabs -->
+        <div class="flex justify-center mb-8 gap-2 bg-white p-2 rounded-full shadow-inner w-fit mx-auto">
+            <button onclick="showPage('learn')" id="tab-learn" class="px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white">
+                Aprender
+            </button>
+            <button onclick="showPage('quiz')" id="tab-quiz" class="px-6 py-2 rounded-full font-bold transition-all text-orange-400">
+                Jugar Quiz
+            </button>
+        </div>
+
+        <!-- Section: Learn -->
+        <div id="page-learn" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="verb-grid">
+                <!-- Verbos dinámicos -->
+            </div>
+        </div>
+
+        <!-- Section: Quiz -->
+        <div id="page-quiz" class="hidden">
+            <div class="bg-white rounded-[2rem] p-8 shadow-xl border-4 border-orange-200 max-w-xl mx-auto">
+                <div id="quiz-start">
+                    <h2 class="text-2xl font-bold text-center mb-4 text-orange-600">¿Lista para el reto?</h2>
+                    <p class="text-center mb-6 text-slate-500">Adivina la conjugación correcta en presente (Español Latino).</p>
+                    <button onclick="initQuiz()" class="w-full bg-green-500 text-white py-4 rounded-2xl font-bold text-xl shadow-lg hover:bg-green-600 btn-tap">
+                        ¡Empezar!
+                    </button>
+                </div>
+
+                <div id="quiz-game" class="hidden">
+                    <div class="flex justify-between mb-6 items-center">
+                        <span id="q-progress" class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-bold text-sm"></span>
+                        <span id="q-score" class="text-green-600 font-bold"></span>
+                    </div>
+                    <div id="q-text" class="text-2xl font-bold text-center mb-8 text-slate-700"></div>
+                    <div id="q-options" class="grid grid-cols-1 gap-3"></div>
+                </div>
+
+                <div id="quiz-end" class="hidden text-center">
+                    <div id="end-icon" class="text-6xl mb-4"></div>
+                    <h2 class="text-3xl font-bold mb-2">¡Increíble!</h2>
+                    <p id="end-msg" class="text-xl mb-6 text-slate-600"></p>
+                    <button onclick="showPage('learn')" class="bg-orange-400 text-white px-8 py-3 rounded-full font-bold btn-tap">
+                        Volver a estudiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const verbs = [
+            { word: "saltar", emoji: "🦘", color: "bg-blue-50", border: "border-blue-200", text: "text-blue-600",
+              conj: { yo: "salto", tú: "saltas", él: "salta", nosotros: "saltamos", ustedes: "saltan", ellos: "saltan" } },
+            { word: "comer", emoji: "🍕", color: "bg-red-50", border: "border-red-200", text: "text-red-600",
+              conj: { yo: "como", tú: "comes", él: "come", nosotros: "comemos", ustedes: "comen", ellos: "comen" } },
+            { word: "correr", emoji: "🏃‍♀️", color: "bg-green-50", border: "border-green-200", text: "text-green-600",
+              conj: { yo: "corro", tú: "corres", él: "corre", nosotros: "corremos", ustedes: "corren", ellos: "corren" } },
+            { word: "sonreír", emoji: "😊", color: "bg-yellow-50", border: "border-yellow-200", text: "text-yellow-600",
+              conj: { yo: "sonrío", tú: "sonríes", él: "sonríe", nosotros: "sonreímos", ustedes: "sonríen", ellos: "sonríen" } },
+            { word: "comprar", emoji: "🛒", color: "bg-purple-50", border: "border-purple-200", text: "text-purple-600",
+              conj: { yo: "compro", tú: "compras", él: "compra", nosotros: "compramos", ustedes: "compran", ellos: "compran" } },
+            { word: "vender", emoji: "🏷️", color: "bg-pink-50", border: "border-pink-200", text: "text-pink-600",
+              conj: { yo: "vendo", tú: "vendes", él: "vende", nosotros: "vendemos", ustedes: "venden", ellos: "venden" } },
+            { word: "manejar", emoji: "🚗", color: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-600",
+              conj: { yo: "manejo", tú: "manejas", él: "maneja", nosotros: "manejamos", ustedes: "manejan", ellos: "manejan" } },
+            { word: "hacer", emoji: "🛠️", color: "bg-orange-50", border: "border-orange-200", text: "text-orange-600",
+              conj: { yo: "hago", tú: "haces", él: "hace", nosotros: "hacemos", ustedes: "hacen", ellos: "hacen" } }
+        ];
+
+        // --- Audio Function (Enhanced for Latin Spanish) ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const voices = window.speechSynthesis.getVoices();
+                const latinVoice = voices.find(v => 
+                    v.lang === 'es-MX' || v.lang === 'es-US' || v.lang.startsWith('es-419')
+                ) || voices.find(v => v.lang.startsWith('es'));
+                
+                if (latinVoice) utterance.voice = latinVoice;
+                utterance.lang = latinVoice ? latinVoice.lang : 'es-MX';
+                
+                utterance.rate = 0.95;
+                utterance.pitch = 1.0;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+
+        // --- UI Logic ---
+        function showPage(page) {
+            document.getElementById('page-learn').classList.toggle('hidden', page !== 'learn');
+            document.getElementById('page-quiz').classList.toggle('hidden', page !== 'quiz');
+            
+            const tabL = document.getElementById('tab-learn');
+            const tabQ = document.getElementById('tab-quiz');
+            
+            if(page === 'learn') {
+                tabL.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white";
+                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400";
+            } else {
+                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white";
+                tabL.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400";
+            }
+        }
+
+        function renderLearn() {
+            const grid = document.getElementById('verb-grid');
+            grid.innerHTML = verbs.map(v => `
+                <div class="bg-white rounded-3xl p-6 shadow-lg border-2 ${v.border} card-pop">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl">${v.emoji}</span>
+                            <h3 class="text-2xl font-bold ${v.text} uppercase tracking-wide">${v.word}</h3>
+                        </div>
+                        <button onclick="speak('${v.word}')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-orange-100 hover:text-orange-600 transition-colors">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${Object.entries(v.conj).map(([p, c]) => `
+                            <div onclick="speak('${c}')" class="${v.color} p-2 px-3 rounded-xl cursor-pointer hover:opacity-80 flex flex-col shadow-sm">
+                                <span class="text-[10px] uppercase font-bold text-slate-400">${p}</span>
+                                <span class="text-md font-semibold text-slate-700">${c}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Quiz Engine ---
+        let qIndex = 0;
+        let qScore = 0;
+        let questions = [];
+
+        function initQuiz() {
+            qIndex = 0;
+            qScore = 0;
+            questions = [];
+            
+            for(let i=0; i<10; i++) {
+                const verb = verbs[Math.floor(Math.random() * verbs.length)];
+                const pronouns = Object.keys(verb.conj);
+                const p = pronouns[Math.floor(Math.random() * pronouns.length)];
+                const correct = verb.conj[p];
+                
+                let opts = [correct];
+                while(opts.length < 3) {
+                    const rV = verbs[Math.floor(Math.random() * verbs.length)];
+                    const rP = Object.keys(rV.conj)[Math.floor(Math.random() * pronouns.length)];
+                    const w = rV.conj[rP];
+                    if(!opts.includes(w)) opts.push(w);
+                }
+                
+                questions.push({
+                    q: `${p.toUpperCase()} _________ (${verb.word})`,
+                    correct: correct,
+                    options: opts.sort(() => Math.random() - 0.5)
+                });
+            }
+
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-end').classList.add('hidden');
+            document.getElementById('quiz-game').classList.remove('hidden');
+            updateQuestion();
+        }
+
+        function updateQuestion() {
+            const data = questions[qIndex];
+            document.getElementById('q-progress').innerText = `Pregunta ${qIndex + 1}/10`;
+            document.getElementById('q-score').innerText = `Puntos: ${qScore}`;
+            document.getElementById('q-text').innerText = data.q;
+            
+            const optContainer = document.getElementById('q-options');
+            optContainer.innerHTML = '';
+            
+            data.options.forEach(o => {
+                const b = document.createElement('button');
+                b.className = "w-full py-4 px-6 rounded-2xl border-2 border-slate-100 font-bold text-lg hover:border-orange-400 hover:bg-orange-50 transition-all text-slate-600 btn-tap";
+                b.innerText = o;
+                b.onclick = () => check(o, b);
+                optContainer.appendChild(b);
+            });
+        }
+
+        function check(val, btn) {
+            const correct = questions[qIndex].correct;
+            const buttons = document.querySelectorAll('#q-options button');
+            buttons.forEach(b => b.disabled = true);
+
+            if(val === correct) {
+                qScore++;
+                btn.classList.replace('border-slate-100', 'border-green-500');
+                btn.classList.add('bg-green-50', 'text-green-700');
+                speak("¡Correcto!");
+            } else {
+                btn.classList.replace('border-slate-100', 'border-red-500');
+                btn.classList.add('bg-red-50', 'text-red-700');
+                speak("Incorrecto");
+                buttons.forEach(b => {
+                    if(b.innerText === correct) b.classList.add('bg-green-50', 'border-green-200', 'text-green-600');
+                });
+            }
+
+            setTimeout(() => {
+                qIndex++;
+                if(qIndex < 10) updateQuestion();
+                else finish();
+            }, 1500);
+        }
+
+        function finish() {
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('quiz-end').classList.remove('hidden');
+            document.getElementById('end-msg').innerText = `Nicky, ¡lograste ${qScore} de 10 puntos!`;
+            
+            const icon = document.getElementById('end-icon');
+            if(qScore >= 9) icon.innerText = "🥇";
+            else if(qScore >= 7) icon.innerText = "🥈";
+            else icon.innerText = "🥉";
+        }
+
+        window.onload = renderLearn;
+    </script>
+</body>
+</html>
