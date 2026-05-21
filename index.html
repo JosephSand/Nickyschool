@@ -10,8 +10,8 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
         body { font-family: 'Fredoka', sans-serif; }
-        .card-pop { transition: transform 0.2s; }
-        .card-pop:hover { transform: scale(1.02); }
+        .card-pop { transition: transform 0.2s, box-shadow 0.2s; }
+        .card-pop:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
         .btn-tap:active { transform: scale(0.95); }
     </style>
 </head>
@@ -20,25 +20,101 @@
     <!-- Header -->
     <header class="bg-orange-400 text-white py-6 px-4 shadow-md text-center rounded-b-[3rem]">
         <h1 class="text-3xl font-bold">🌟 ¡A practicar, Nicky! 🌟</h1>
-        <p class="mt-2 text-orange-100 uppercase tracking-widest font-semibold">Nuevos Verbos en Español Latino</p>
+        <p class="mt-2 text-orange-100 uppercase tracking-widest font-semibold">Español Latino: Presente y Pasado</p>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-8">
+    <main class="max-w-5xl mx-auto px-4 py-8">
         
-        <!-- Tabs -->
-        <div class="flex justify-center mb-8 gap-2 bg-white p-2 rounded-full shadow-inner w-fit mx-auto">
-            <button onclick="showPage('learn')" id="tab-learn" class="px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white">
-                Aprender
+        <!-- Tabs Principales -->
+        <div class="flex justify-center mb-6 gap-2 bg-white p-2 rounded-full shadow-md w-fit mx-auto">
+            <button onclick="showPage('learn')" id="tab-learn" class="px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap">
+                <i class="fas fa-book-open mr-2"></i>Aprender
             </button>
-            <button onclick="showPage('quiz')" id="tab-quiz" class="px-6 py-2 rounded-full font-bold transition-all text-orange-400">
-                Jugar Quiz
+            <button onclick="showPage('quiz')" id="tab-quiz" class="px-6 py-2 rounded-full font-bold transition-all text-orange-400 btn-tap">
+                <i class="fas fa-gamepad mr-2"></i>Jugar Quiz (Presente)
             </button>
         </div>
 
         <!-- Section: Learn -->
         <div id="page-learn" class="space-y-6">
+            
+            <!-- Acordeón / Guía de Tiempos Verbales en Inglés -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-100">
+                <button onclick="toggleGuide()" class="w-full flex justify-between items-center text-left text-orange-600 font-bold text-xl btn-tap focus:outline-none">
+                    <span>💡 Quick Grammar Guide: How do verbs change in the Past Tense?</span>
+                    <i id="guide-arrow" class="fas fa-chevron-down transition-transform duration-300"></i>
+                </button>
+                
+                <div id="guide-content" class="hidden mt-6 space-y-6 border-t border-slate-100 pt-6 text-slate-600">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-700 mb-2">📜 What is the Simple Past (Pretérito)?</h4>
+                        <p>We use the simple past tense for actions that are <strong>already finished</strong> and happened at a specific moment in the past (for example: <i>"Ayer yo salté"</i> / <i>"Yesterday I jumped"</i> or <i>"Nicky comió pizza"</i> / <i>"Nicky ate pizza"</i>).</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Regulares (Regular Verbs) -->
+                        <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                            <h5 class="font-bold text-blue-700 mb-2">🟢 Regular Verbs</h5>
+                            <p class="text-sm mb-3">These verbs follow a reliable, fixed pattern based on how the original verb (the infinitive) ends:</p>
+                            <ul class="space-y-3 text-sm">
+                                <li>
+                                    <span class="font-bold text-blue-600">Verbs ending in -AR</span> (e.g., <i>saltar, comprar, manejar</i>):
+                                    <p class="text-slate-500 text-xs mt-1">Remove "-ar" and add these endings:</p>
+                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
+                                        yo <b>-é</b> | tú <b>-aste</b> | él/ella <b>-ó</b> | nosotros <b>-amos</b> | ustedes/ellos <b>-aron</b>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="font-bold text-blue-600">Verbs ending in -ER / -IR</span> (e.g., <i>comer, correr, vender</i>):
+                                    <p class="text-slate-500 text-xs mt-1">Remove "-er/-ir" and add these endings:</p>
+                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
+                                        yo <b>-í</b> | tú <b>-iste</b> | él/ella <b>-ió</b> | nosotros <b>-imos</b> | ustedes/ellos <b>-ieron</b>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Irregulares (Irregular Verbs) -->
+                        <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100">
+                            <h5 class="font-bold text-purple-700 mb-2">🟡 Irregular Verbs</h5>
+                            <p class="text-sm mb-3">These are "rebel" verbs! They change their stem (spelling) completely or have special accent rules:</p>
+                            <ul class="space-y-3 text-sm">
+                                <li>
+                                    <span class="font-bold text-purple-600">Hacer (To do / make)</span>
+                                    <p class="text-slate-500 text-xs mt-1">The stem changes from "hac-" to <b>hic-</b> (or <b>hiz-</b> for él/ella):</p>
+                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
+                                        yo <b>hice</b> | tú <b>hiciste</b> | él <b>hizo</b> | nosotros <b>hicimos</b> | ustedes/ellos <b>hicieron</b>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="font-bold text-purple-600">Sonreír (To smile)</span>
+                                    <p class="text-slate-500 text-xs mt-1">The vowel "e" changes to "i" in some forms, and it keeps special accent marks:</p>
+                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
+                                        yo <b>sonreí</b> | él <b>sonrió</b> | ellos/ustedes <b>sonrieron</b>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de Tiempo (Presente / Pasado) -->
+            <div class="flex items-center justify-center gap-4 bg-orange-100 p-4 rounded-2xl w-full max-w-md mx-auto shadow-sm">
+                <span class="font-bold text-slate-600">Select tense / Selecciona el tiempo:</span>
+                <div class="flex bg-white rounded-full p-1 shadow-inner relative">
+                    <button onclick="setTense('present')" id="btn-tense-present" class="px-5 py-2 rounded-full font-bold text-sm transition-all bg-orange-400 text-white btn-tap">
+                        Presente
+                    </button>
+                    <button onclick="setTense('past')" id="btn-tense-past" class="px-5 py-2 rounded-full font-bold text-sm transition-all text-slate-500 btn-tap">
+                        Pasado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grilla de Verbos -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="verb-grid">
-                <!-- Verbos dinámicos -->
+                <!-- Verbos dinámicos generados por JS -->
             </div>
         </div>
 
@@ -46,8 +122,8 @@
         <div id="page-quiz" class="hidden">
             <div class="bg-white rounded-[2rem] p-8 shadow-xl border-4 border-orange-200 max-w-xl mx-auto">
                 <div id="quiz-start">
-                    <h2 class="text-2xl font-bold text-center mb-4 text-orange-600">¿Lista para el reto?</h2>
-                    <p class="text-center mb-6 text-slate-500">Adivina la conjugación correcta en presente (Español Latino).</p>
+                    <h2 class="text-2xl font-bold text-center mb-4 text-orange-600">¿Lista para el reto de Presente?</h2>
+                    <p class="text-center mb-6 text-slate-500">Demuestra lo que sabes respondiendo 10 preguntas sobre el presente en Español Latino.</p>
                     <button onclick="initQuiz()" class="w-full bg-green-500 text-white py-4 rounded-2xl font-bold text-xl shadow-lg hover:bg-green-600 btn-tap">
                         ¡Empezar!
                     </button>
@@ -75,31 +151,65 @@
     </main>
 
     <script>
+        // Configuración de los verbos en Español Latino (Ustedes / Ellos se unifican)
         const verbs = [
-            { word: "saltar", emoji: "🦘", color: "bg-blue-50", border: "border-blue-200", text: "text-blue-600",
-              conj: { yo: "salto", tú: "saltas", él: "salta", nosotros: "saltamos", ustedes: "saltan", ellos: "saltan" } },
-            { word: "comer", emoji: "🍕", color: "bg-red-50", border: "border-red-200", text: "text-red-600",
-              conj: { yo: "como", tú: "comes", él: "come", nosotros: "comemos", ustedes: "comen", ellos: "comen" } },
-            { word: "correr", emoji: "🏃‍♀️", color: "bg-green-50", border: "border-green-200", text: "text-green-600",
-              conj: { yo: "corro", tú: "corres", él: "corre", nosotros: "corremos", ustedes: "corren", ellos: "corren" } },
-            { word: "sonreír", emoji: "😊", color: "bg-yellow-50", border: "border-yellow-200", text: "text-yellow-600",
-              conj: { yo: "sonrío", tú: "sonríes", él: "sonríe", nosotros: "sonreímos", ustedes: "sonríen", ellos: "sonríen" } },
-            { word: "comprar", emoji: "🛒", color: "bg-purple-50", border: "border-purple-200", text: "text-purple-600",
-              conj: { yo: "compro", tú: "compras", él: "compra", nosotros: "compramos", ustedes: "compran", ellos: "compran" } },
-            { word: "vender", emoji: "🏷️", color: "bg-pink-50", border: "border-pink-200", text: "text-pink-600",
-              conj: { yo: "vendo", tú: "vendes", él: "vende", nosotros: "vendemos", ustedes: "venden", ellos: "venden" } },
-            { word: "manejar", emoji: "🚗", color: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-600",
-              conj: { yo: "manejo", tú: "manejas", él: "maneja", nosotros: "manejamos", ustedes: "manejan", ellos: "manejan" } },
-            { word: "hacer", emoji: "🛠️", color: "bg-orange-50", border: "border-orange-200", text: "text-orange-600",
-              conj: { yo: "hago", tú: "haces", él: "hace", nosotros: "hacemos", ustedes: "hacen", ellos: "hacen" } }
+            { 
+                word: "saltar", emoji: "🦘", color: "bg-blue-50", border: "border-blue-200", text: "text-blue-600",
+                present: { yo: "salto", tú: "saltas", él: "salta", nosotros: "saltamos", ustedes: "saltan", ellos: "saltan" },
+                past: { yo: "salté", tú: "saltaste", él: "saltó", nosotros: "saltamos", ustedes: "saltaron", ellos: "saltaron" }
+            },
+            { 
+                word: "comer", emoji: "🍕", color: "bg-red-50", border: "border-red-200", text: "text-red-600",
+                present: { yo: "como", tú: "comes", él: "come", nosotros: "comemos", ustedes: "comen", ellos: "comen" },
+                past: { yo: "comí", tú: "comiste", él: "comió", nosotros: "comimos", ustedes: "comieron", ellos: "comieron" }
+            },
+            { 
+                word: "correr", emoji: "🏃‍♀️", color: "bg-green-50", border: "border-green-200", text: "text-green-600",
+                present: { yo: "corro", tú: "corres", él: "corre", nosotros: "corremos", ustedes: "corren", ellos: "corren" },
+                past: { yo: "corrí", tú: "corriste", él: "corrió", nosotros: "corrimos", ustedes: "corrieron", ellos: "corrieron" }
+            },
+            { 
+                word: "sonreír", emoji: "😊", color: "bg-yellow-50", border: "border-yellow-200", text: "text-yellow-600",
+                present: { yo: "sonrío", tú: "sonríes", él: "sonríe", nosotros: "sonreímos", ustedes: "sonríen", ellos: "sonríen" },
+                past: { yo: "sonreí", tú: "sonreíste", él: "sonrió", nosotros: "sonreímos", ustedes: "sonrieron", ellos: "sonrieron" }
+            },
+            { 
+                word: "comprar", emoji: "🛒", color: "bg-purple-50", border: "border-purple-200", text: "text-purple-600",
+                present: { yo: "compro", tú: "compras", él: "compra", nosotros: "compramos", ustedes: "compran", ellos: "compran" },
+                past: { yo: "compré", tú: "compraste", él: "compró", nosotros: "compramos", ustedes: "compraron", ellos: "compraron" }
+            },
+            { 
+                word: "vender", emoji: "🏷️", color: "bg-pink-50", border: "border-pink-200", text: "text-pink-600",
+                present: { yo: "vendo", tú: "vendes", él: "vende", nosotros: "vendemos", ustedes: "venden", ellos: "venden" },
+                past: { yo: "vendí", tú: "vendiste", él: "vendió", nosotros: "vendimos", ustedes: "vendieron", ellos: "vendieron" }
+            },
+            { 
+                word: "manejar", emoji: "🚗", color: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-600",
+                present: { yo: "manejo", tú: "manejas", él: "maneja", nosotros: "manejamos", ustedes: "manejan", ellos: "manejan" },
+                past: { yo: "manejé", tú: "manejaste", él: "manejó", nosotros: "manejamos", ustedes: "manejaron", ellos: "manejaron" }
+            },
+            { 
+                word: "hacer", emoji: "🛠️", color: "bg-orange-50", border: "border-orange-200", text: "text-orange-600",
+                present: { yo: "hago", tú: "haces", él: "hace", nosotros: "hacemos", ustedes: "hacen", ellos: "hacen" },
+                past: { yo: "hice", tú: "hiciste", él: "hizo", nosotros: "hicimos", ustedes: "hicieron", ellos: "hicieron" }
+            }
         ];
+
+        let currentTense = 'present'; // Tensión por defecto: presente
 
         // --- Audio Function (Enhanced for Latin Spanish) ---
         function speak(text) {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
+                const utterance = new SynthesisVoice(text);
+            }
+        }
+
+        // Wrapper seguro para navegadores
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
-                
                 const voices = window.speechSynthesis.getVoices();
                 const latinVoice = voices.find(v => 
                     v.lang === 'es-MX' || v.lang === 'es-US' || v.lang.startsWith('es-419')
@@ -107,7 +217,6 @@
                 
                 if (latinVoice) utterance.voice = latinVoice;
                 utterance.lang = latinVoice ? latinVoice.lang : 'es-MX';
-                
                 utterance.rate = 0.95;
                 utterance.pitch = 1.0;
                 window.speechSynthesis.speak(utterance);
@@ -116,7 +225,37 @@
 
         window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
 
-        // --- UI Logic ---
+        // --- Guía desplegable ---
+        function toggleGuide() {
+            const content = document.getElementById('guide-content');
+            const arrow = document.getElementById('guide-arrow');
+            const isHidden = content.classList.contains('hidden');
+            
+            content.classList.toggle('hidden');
+            if (isHidden) {
+                arrow.classList.add('rotate-180');
+            } else {
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // --- Cambiar de Tiempo (Presente / Pasado) ---
+        function setTense(tense) {
+            currentTense = tense;
+            const btnPresent = document.getElementById('btn-tense-present');
+            const btnPast = document.getElementById('btn-tense-past');
+            
+            if (tense === 'present') {
+                btnPresent.className = "px-5 py-2 rounded-full font-bold text-sm transition-all bg-orange-400 text-white btn-tap";
+                btnPast.className = "px-5 py-2 rounded-full font-bold text-sm transition-all text-slate-500 btn-tap";
+            } else {
+                btnPast.className = "px-5 py-2 rounded-full font-bold text-sm transition-all bg-orange-400 text-white btn-tap";
+                btnPresent.className = "px-5 py-2 rounded-full font-bold text-sm transition-all text-slate-500 btn-tap";
+            }
+            renderLearn();
+        }
+
+        // --- UI Navegación ---
         function showPage(page) {
             document.getElementById('page-learn').classList.toggle('hidden', page !== 'learn');
             document.getElementById('page-quiz').classList.toggle('hidden', page !== 'quiz');
@@ -125,40 +264,47 @@
             const tabQ = document.getElementById('tab-quiz');
             
             if(page === 'learn') {
-                tabL.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white";
-                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400";
+                tabL.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap";
+                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400 btn-tap";
             } else {
-                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white";
-                tabL.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400";
+                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap";
+                tabL.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400 btn-tap";
             }
         }
 
+        // --- Renderizado de tarjetas de aprendizaje ---
         function renderLearn() {
             const grid = document.getElementById('verb-grid');
-            grid.innerHTML = verbs.map(v => `
-                <div class="bg-white rounded-3xl p-6 shadow-lg border-2 ${v.border} card-pop">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-4xl">${v.emoji}</span>
-                            <h3 class="text-2xl font-bold ${v.text} uppercase tracking-wide">${v.word}</h3>
-                        </div>
-                        <button onclick="speak('${v.word}')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-orange-100 hover:text-orange-600 transition-colors">
-                            <i class="fas fa-volume-up"></i>
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        ${Object.entries(v.conj).map(([p, c]) => `
-                            <div onclick="speak('${c}')" class="${v.color} p-2 px-3 rounded-xl cursor-pointer hover:opacity-80 flex flex-col shadow-sm">
-                                <span class="text-[10px] uppercase font-bold text-slate-400">${p}</span>
-                                <span class="text-md font-semibold text-slate-700">${c}</span>
+            grid.innerHTML = verbs.map(v => {
+                const dataset = currentTense === 'present' ? v.present : v.past;
+                return `
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 ${v.border} card-pop">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-4xl">${v.emoji}</span>
+                                <h3 class="text-2xl font-bold ${v.text} uppercase tracking-wide">${v.word}</h3>
+                                <span class="text-xs px-2 py-1 rounded-full bg-slate-100 font-bold text-slate-500 uppercase">
+                                    ${currentTense === 'present' ? 'Presente' : 'Pasado'}
+                                </span>
                             </div>
-                        `).join('')}
+                            <button onclick="speak('${v.word}')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-orange-100 hover:text-orange-600 transition-colors">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${Object.entries(dataset).map(([p, c]) => `
+                                <div onclick="speak('${c}')" class="${v.color} p-2 px-3 rounded-xl cursor-pointer hover:opacity-85 active:scale-95 transition-all flex flex-col shadow-sm border border-slate-100">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400">${p}</span>
+                                    <span class="text-md font-semibold text-slate-700">${c}</span>
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
-        // --- Quiz Engine ---
+        // --- Motor del Quiz (Únicamente en Presente para Nicky) ---
         let qIndex = 0;
         let qScore = 0;
         let questions = [];
@@ -170,20 +316,20 @@
             
             for(let i=0; i<10; i++) {
                 const verb = verbs[Math.floor(Math.random() * verbs.length)];
-                const pronouns = Object.keys(verb.conj);
+                const pronouns = Object.keys(verb.present);
                 const p = pronouns[Math.floor(Math.random() * pronouns.length)];
-                const correct = verb.conj[p];
+                const correct = verb.present[p];
                 
                 let opts = [correct];
                 while(opts.length < 3) {
                     const rV = verbs[Math.floor(Math.random() * verbs.length)];
-                    const rP = Object.keys(rV.conj)[Math.floor(Math.random() * pronouns.length)];
-                    const w = rV.conj[rP];
+                    const rP = Object.keys(rV.present)[Math.floor(Math.random() * pronouns.length)];
+                    const w = rV.present[rP];
                     if(!opts.includes(w)) opts.push(w);
                 }
                 
                 questions.push({
-                    q: `${p.toUpperCase()} _________ (${verb.word})`,
+                    q: `En PRESENTE: ${p.toUpperCase()} _________ (${verb.word})`,
                     correct: correct,
                     options: opts.sort(() => Math.random() - 0.5)
                 });
@@ -222,7 +368,7 @@
                 qScore++;
                 btn.classList.replace('border-slate-100', 'border-green-500');
                 btn.classList.add('bg-green-50', 'text-green-700');
-                speak("¡Correcto!");
+                speak("¡Excelente!");
             } else {
                 btn.classList.replace('border-slate-100', 'border-red-500');
                 btn.classList.add('bg-red-50', 'text-red-700');
@@ -236,18 +382,18 @@
                 qIndex++;
                 if(qIndex < 10) updateQuestion();
                 else finish();
-            }, 1500);
+            }, 1600);
         }
 
         function finish() {
             document.getElementById('quiz-game').classList.add('hidden');
             document.getElementById('quiz-end').classList.remove('hidden');
-            document.getElementById('end-msg').innerText = `Nicky, ¡lograste ${qScore} de 10 puntos!`;
+            document.getElementById('end-msg').innerText = `Nicky, ¡lograste ${qScore} de 10 puntos en Presente!`;
             
             const icon = document.getElementById('end-icon');
-            if(qScore >= 9) icon.innerText = "🥇";
-            else if(qScore >= 7) icon.innerText = "🥈";
-            else icon.innerText = "🥉";
+            if(qScore >= 9) icon.innerText = "🏆 ¡Súper Campeona!";
+            else if(qScore >= 7) icon.innerText = "⭐ ¡Muy buen trabajo!";
+            else icon.innerText = "💪 ¡Sigue practicando!";
         }
 
         window.onload = renderLearn;
