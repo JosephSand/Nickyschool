@@ -4,399 +4,2113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicky's Spanish Practice</title>
+    <title>Nicky's Spanish Lab & Vocab</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
         body { font-family: 'Fredoka', sans-serif; }
         .card-pop { transition: transform 0.2s, box-shadow 0.2s; }
-        .card-pop:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .card-pop:hover { transform: scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
         .btn-tap:active { transform: scale(0.95); }
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        
+        /* Sparkles and achievements animation */
+        @keyframes crownPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.15) rotate(5deg); }
+        }
+        .crown-glow { animation: crownPulse 2s infinite ease-in-out; }
     </style>
 </head>
 <body class="bg-amber-50 min-h-screen text-slate-800">
 
     <!-- Header -->
-    <header class="bg-orange-400 text-white py-6 px-4 shadow-md text-center rounded-b-[3rem]">
-        <h1 class="text-3xl font-bold">🌟 ¡A practicar, Nicky! 🌟</h1>
-        <p class="mt-2 text-orange-100 uppercase tracking-widest font-semibold">Español Latino: Presente y Pasado</p>
+    <header class="bg-gradient-to-r from-orange-400 to-amber-500 text-white py-8 px-4 shadow-lg text-center rounded-b-[3rem]">
+        <h1 class="text-4xl font-bold tracking-wide">🌟 Nicky's Spanish Lab 🌟</h1>
+        <p class="mt-2 text-orange-50 text-lg font-medium">100+ Verbs, Nouns & 16 Interactive Gamified Quizzes</p>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-8">
+    <main class="max-w-6xl mx-auto px-4 py-8">
         
-        <!-- Tabs Principales -->
-        <div class="flex justify-center mb-6 gap-2 bg-white p-2 rounded-full shadow-md w-fit mx-auto">
-            <button onclick="showPage('learn')" id="tab-learn" class="px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap">
-                <i class="fas fa-book-open mr-2"></i>Aprender
+        <!-- Tab Navigation (4 Rooms) -->
+        <div class="flex flex-wrap justify-center mb-8 gap-3 bg-white p-2 rounded-full shadow-md w-fit mx-auto">
+            <button onclick="showPage('learn')" id="tab-learn" class="px-5 py-2.5 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap text-sm md:text-base">
+                <i class="fas fa-book-open mr-2"></i>Verbs Room
             </button>
-            <button onclick="showPage('quiz')" id="tab-quiz" class="px-6 py-2 rounded-full font-bold transition-all text-orange-400 btn-tap">
-                <i class="fas fa-gamepad mr-2"></i>Jugar Quiz (Presente)
+            <button onclick="showPage('vocab')" id="tab-vocab" class="px-5 py-2.5 rounded-full font-bold transition-all text-orange-400 btn-tap text-sm md:text-base">
+                <i class="fas fa-apple-alt mr-2"></i>Vocab & Articles
+            </button>
+            <button onclick="showPage('builder')" id="tab-builder" class="px-5 py-2.5 rounded-full font-bold transition-all text-orange-400 btn-tap text-sm md:text-base">
+                <i class="fas fa-tools mr-2"></i>Sentence Maker
+            </button>
+            <button onclick="showPage('quiz')" id="tab-quiz" class="px-5 py-2.5 rounded-full font-bold transition-all text-orange-400 btn-tap text-sm md:text-base">
+                <i class="fas fa-trophy mr-2"></i>Nicky's Quiz Hub
             </button>
         </div>
 
-        <!-- Section: Learn -->
-        <div id="page-learn" class="space-y-6">
-            
-            <!-- Acordeón / Guía de Tiempos Verbales en Inglés -->
-            <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-100">
-                <button onclick="toggleGuide()" class="w-full flex justify-between items-center text-left text-orange-600 font-bold text-xl btn-tap focus:outline-none">
-                    <span>💡 Quick Grammar Guide: How do verbs change in the Past Tense?</span>
+        <!-- SECTION 1: STUDY ROOM (VERBS) -->
+        <div id="page-learn" class="space-y-8">
+            <!-- Complete Grammar & Adverbs Guide -->
+            <div class="bg-white rounded-[2.5rem] p-6 md:p-8 shadow-md border-4 border-orange-100">
+                <button onclick="toggleGuide()" class="w-full flex justify-between items-center text-left text-orange-600 font-bold text-2xl btn-tap focus:outline-none">
+                    <span>💡 Quick Verb & Time Adverbs Guide</span>
                     <i id="guide-arrow" class="fas fa-chevron-down transition-transform duration-300"></i>
                 </button>
                 
-                <div id="guide-content" class="hidden mt-6 space-y-6 border-t border-slate-100 pt-6 text-slate-600">
-                    <div>
-                        <h4 class="font-bold text-lg text-slate-700 mb-2">📜 What is the Simple Past (Pretérito)?</h4>
-                        <p>We use the simple past tense for actions that are <strong>already finished</strong> and happened at a specific moment in the past (for example: <i>"Ayer yo salté"</i> / <i>"Yesterday I jumped"</i> or <i>"Nicky comió pizza"</i> / <i>"Nicky ate pizza"</i>).</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Regulares (Regular Verbs) -->
-                        <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
-                            <h5 class="font-bold text-blue-700 mb-2">🟢 Regular Verbs</h5>
-                            <p class="text-sm mb-3">These verbs follow a reliable, fixed pattern based on how the original verb (the infinitive) ends:</p>
-                            <ul class="space-y-3 text-sm">
-                                <li>
-                                    <span class="font-bold text-blue-600">Verbs ending in -AR</span> (e.g., <i>saltar, comprar, manejar</i>):
-                                    <p class="text-slate-500 text-xs mt-1">Remove "-ar" and add these endings:</p>
-                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
-                                        yo <b>-é</b> | tú <b>-aste</b> | él/ella <b>-ó</b> | nosotros <b>-amos</b> | ustedes/ellos <b>-aron</b>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span class="font-bold text-blue-600">Verbs ending in -ER / -IR</span> (e.g., <i>comer, correr, vender</i>):
-                                    <p class="text-slate-500 text-xs mt-1">Remove "-er/-ir" and add these endings:</p>
-                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
-                                        yo <b>-í</b> | tú <b>-iste</b> | él/ella <b>-ió</b> | nosotros <b>-imos</b> | ustedes/ellos <b>-ieron</b>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Irregulares (Irregular Verbs) -->
-                        <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100">
-                            <h5 class="font-bold text-purple-700 mb-2">🟡 Irregular Verbs</h5>
-                            <p class="text-sm mb-3">These are "rebel" verbs! They change their stem (spelling) completely or have special accent rules:</p>
-                            <ul class="space-y-3 text-sm">
-                                <li>
-                                    <span class="font-bold text-purple-600">Hacer (To do / make)</span>
-                                    <p class="text-slate-500 text-xs mt-1">The stem changes from "hac-" to <b>hic-</b> (or <b>hiz-</b> for él/ella):</p>
-                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
-                                        yo <b>hice</b> | tú <b>hiciste</b> | él <b>hizo</b> | nosotros <b>hicimos</b> | ustedes/ellos <b>hicieron</b>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span class="font-bold text-purple-600">Sonreír (To smile)</span>
-                                    <p class="text-slate-500 text-xs mt-1">The vowel "e" changes to "i" in some forms, and it keeps special accent marks:</p>
-                                    <div class="bg-white p-2 rounded-lg mt-1 font-mono text-xs">
-                                        yo <b>sonreí</b> | él <b>sonrió</b> | ellos/ustedes <b>sonrieron</b>
-                                    </div>
-                                </li>
-                            </ul>
+                <div id="guide-content" class="hidden mt-6 space-y-8 border-t border-slate-100 pt-6">
+                    <div class="bg-amber-50/50 p-6 rounded-2xl border border-amber-200">
+                        <h4 class="font-bold text-xl text-amber-800 mb-3"><i class="fas fa-clock mr-2"></i>Time Adverbs (Listen & Practice)</h4>
+                        <p class="text-sm text-slate-600 mb-4">Click the speaker <i class="fas fa-volume-up text-orange-400"></i> to hear each adverb. Match them to the right verb tense!</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Past -->
+                            <div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                                <span class="font-bold text-rose-700 block text-lg mb-2">⏮️ Past (Pasado)</span>
+                                <ul class="space-y-2 text-sm text-rose-950">
+                                    <li class="flex items-center justify-between bg-white/60 p-2 rounded-lg">
+                                        <span><b>Ayer</b> <span class="text-xs text-rose-500">= Yesterday</span></span>
+                                        <button onclick="speak('Ayer')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-full hover:bg-rose-100 transition-colors btn-tap"><i class="fas fa-volume-up text-xs"></i></button>
+                                    </li>
+                                    <li class="flex items-center justify-between bg-white/60 p-2 rounded-lg">
+                                        <span><b>Anoche</b> <span class="text-xs text-rose-500">= Last night</span></span>
+                                        <button onclick="speak('Anoche')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-full hover:bg-rose-100 transition-colors btn-tap"><i class="fas fa-volume-up text-xs"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Present -->
+                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                                <span class="font-bold text-emerald-700 block text-lg mb-2">🔄 Present (Presente)</span>
+                                <ul class="space-y-2 text-sm text-emerald-950">
+                                    <li class="flex items-center justify-between bg-white/60 p-2 rounded-lg">
+                                        <span><b>Hoy</b> <span class="text-xs text-emerald-500">= Today</span></span>
+                                        <button onclick="speak('Hoy')" class="text-emerald-500 hover:text-emerald-700 p-1.5 rounded-full hover:bg-emerald-100 transition-colors btn-tap"><i class="fas fa-volume-up text-xs"></i></button>
+                                    </li>
+                                    <li class="flex items-center justify-between bg-white/60 p-2 rounded-lg">
+                                        <span><b>Ahora</b> <span class="text-xs text-emerald-500">= Now</span></span>
+                                        <button onclick="speak('Ahora')" class="text-emerald-500 hover:text-emerald-700 p-1.5 rounded-full hover:bg-emerald-100 transition-colors btn-tap"><i class="fas fa-volume-up text-xs"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Future -->
+                            <div class="bg-cyan-50 p-4 rounded-xl border border-cyan-100">
+                                <span class="font-bold text-cyan-700 block text-lg mb-2">⏭️ Future (Futuro)</span>
+                                <ul class="space-y-2 text-sm text-cyan-950">
+                                    <li class="flex items-center justify-between bg-white/60 p-2 rounded-lg">
+                                        <span><b>Mañana</b> <span class="text-xs text-cyan-500">= Tomorrow</span></span>
+                                        <button onclick="speak('Mañana')" class="text-cyan-500 hover:text-cyan-700 p-1.5 rounded-full hover:bg-cyan-100 transition-colors btn-tap"><i class="fas fa-volume-up text-xs"></i></button>
+                                    </li>
+                                    <li class="flex items-center justify-between bg-white/60 p-2 rounded-lg">
+                                        <span><b>Pronto</b> <span class="text-xs text-cyan-500">= Soon</span></span>
+                                        <button onclick="speak('Pronto')" class="text-cyan-500 hover:text-cyan-700 p-1.5 rounded-full hover:bg-cyan-100 transition-colors btn-tap"><i class="fas fa-volume-up text-xs"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Selector de Tiempo (Presente / Pasado) -->
-            <div class="flex items-center justify-center gap-4 bg-orange-100 p-4 rounded-2xl w-full max-w-md mx-auto shadow-sm">
-                <span class="font-bold text-slate-600">Select tense / Selecciona el tiempo:</span>
-                <div class="flex bg-white rounded-full p-1 shadow-inner relative">
-                    <button onclick="setTense('present')" id="btn-tense-present" class="px-5 py-2 rounded-full font-bold text-sm transition-all bg-orange-400 text-white btn-tap">
-                        Presente
-                    </button>
-                    <button onclick="setTense('past')" id="btn-tense-past" class="px-5 py-2 rounded-full font-bold text-sm transition-all text-slate-500 btn-tap">
-                        Pasado
-                    </button>
+            <!-- Categories Dashboard Picker -->
+            <div>
+                <h3 class="text-xl font-bold text-slate-700 mb-4 text-center md:text-left"><i class="fas fa-tags mr-2 text-orange-400"></i>Pick a Verb Category</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="category-selector-grid">
+                    <!-- Loaded dynamically -->
                 </div>
             </div>
 
-            <!-- Grilla de Verbos -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="verb-grid">
-                <!-- Verbos dinámicos generados por JS -->
+            <!-- Tense Selector & Search Bar Row -->
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-white p-4 rounded-3xl shadow-sm border border-orange-100">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-bold text-slate-600 text-sm md:text-base">Target Tense:</span>
+                    <div class="flex bg-slate-100 rounded-full p-1 shadow-inner">
+                        <button onclick="setTense('present')" id="btn-tense-present" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm transition-all bg-orange-400 text-white btn-tap">Present</button>
+                        <button onclick="setTense('past')" id="btn-tense-past" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm transition-all text-slate-500 btn-tap">Past</button>
+                        <button onclick="setTense('future')" id="btn-tense-future" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm transition-all text-slate-500 btn-tap">Future</button>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="search-input" onkeyup="filterVerbs()" placeholder="🔍 Search verbs (ex: comer / eat)..." class="w-full px-4 py-2 rounded-full border-2 border-slate-100 focus:border-orange-400 focus:outline-none font-medium text-sm">
+                </div>
+            </div>
+
+            <!-- Verbs Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="verb-grid">
+                <!-- Dynamically populated -->
             </div>
         </div>
 
-        <!-- Section: Quiz -->
-        <div id="page-quiz" class="hidden">
-            <div class="bg-white rounded-[2rem] p-8 shadow-xl border-4 border-orange-200 max-w-xl mx-auto">
-                <div id="quiz-start">
-                    <h2 class="text-2xl font-bold text-center mb-4 text-orange-600">¿Lista para el reto de Presente?</h2>
-                    <p class="text-center mb-6 text-slate-500">Demuestra lo que sabes respondiendo 10 preguntas sobre el presente en Español Latino.</p>
-                    <button onclick="initQuiz()" class="w-full bg-green-500 text-white py-4 rounded-2xl font-bold text-xl shadow-lg hover:bg-green-600 btn-tap">
-                        ¡Empezar!
-                    </button>
+        <!-- SECTION 2: VOCABULARY & ARTICLES -->
+        <div id="page-vocab" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-100 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <h2 class="text-2xl font-bold text-orange-600">🍎 Vocab Explorer</h2>
+                    <p class="text-sm text-slate-500 mt-1">Master Spanish nouns and articles (<b>el, la, los, las</b>) with native speech pronunciation!</p>
+                </div>
+            </div>
+
+            <div id="vocab-explore-room" class="space-y-6">
+                <!-- Category Tabs for Vocab -->
+                <div class="flex gap-2 overflow-x-auto pb-2 custom-scrollbar justify-start md:justify-center" id="vocab-category-tabs">
+                    <!-- Populated by JS -->
                 </div>
 
-                <div id="quiz-game" class="hidden">
-                    <div class="flex justify-between mb-6 items-center">
-                        <span id="q-progress" class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-bold text-sm"></span>
-                        <span id="q-score" class="text-green-600 font-bold"></span>
+                <div class="flex justify-end">
+                    <input type="text" id="vocab-search" onkeyup="filterVocab()" placeholder="🔍 Search noun (ex: helado / spoon)..." class="w-full md:w-80 px-4 py-2 rounded-full border-2 border-slate-200 focus:border-orange-400 focus:outline-none font-medium text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="vocab-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: SENTENCE MAKER -->
+        <div id="page-builder" class="hidden space-y-6 max-w-4xl mx-auto">
+            <div class="bg-white rounded-[2.5rem] p-6 md:p-8 shadow-xl border-4 border-orange-200">
+                <h2 class="text-3xl font-bold text-center text-orange-600 mb-2">🛠️ Sentence Builder Playground</h2>
+                <p class="text-slate-500 text-center text-sm mb-6">Select a category, choose a verb, pick your building blocks, and check grammar!</p>
+
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-slate-400 mb-2 uppercase tracking-widest text-center">Step 1: Choose a Category</label>
+                    <div class="flex flex-wrap gap-2 justify-center" id="builder-category-tabs"></div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-slate-400 mb-2 uppercase tracking-widest text-center">Step 2: Choose a Verb</label>
+                    <div class="flex gap-2 overflow-x-auto pb-3 pt-1 px-1 custom-scrollbar" id="builder-verb-carousel"></div>
+                </div>
+
+                <div class="bg-amber-50/50 rounded-3xl p-6 border-2 border-amber-100 mb-8">
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-xl md:text-3xl font-bold text-center">
+                        <div id="slot-adverb" onclick="clearSlot('adverb')" class="min-w-[140px] md:min-w-[180px] h-14 md:h-18 flex items-center justify-center border-2 border-dashed border-rose-300 rounded-2xl bg-white text-rose-600 cursor-pointer hover:bg-rose-50 transition-all text-sm md:text-lg px-4 font-semibold">[ When? ]</div>
+                        <span class="text-slate-400">,</span>
+                        <div id="slot-subject" onclick="clearSlot('subject')" class="min-w-[100px] md:min-w-[120px] h-14 md:h-18 flex items-center justify-center border-2 border-dashed border-emerald-300 rounded-2xl bg-white text-emerald-600 cursor-pointer hover:bg-emerald-50 transition-all text-sm md:text-lg px-4 font-semibold">[ Who? ]</div>
+                        <div id="slot-verb" onclick="clearSlot('verb')" class="min-w-[140px] md:min-w-[180px] h-14 md:h-18 flex items-center justify-center border-2 border-dashed border-indigo-300 rounded-2xl bg-white text-indigo-600 cursor-pointer hover:bg-indigo-50 transition-all text-sm md:text-lg px-4 font-semibold">[ Action ]</div>
+                        <span class="text-slate-400">.</span>
                     </div>
-                    <div id="q-text" class="text-2xl font-bold text-center mb-8 text-slate-700"></div>
-                    <div id="q-options" class="grid grid-cols-1 gap-3"></div>
+                    <div class="mt-4 text-center">
+                        <p id="builder-english-translation" class="text-xs md:text-sm text-slate-400 italic">Your English translation will appear here...</p>
+                    </div>
                 </div>
 
-                <div id="quiz-end" class="hidden text-center">
-                    <div id="end-icon" class="text-6xl mb-4"></div>
-                    <h2 class="text-3xl font-bold mb-2">¡Increíble!</h2>
-                    <p id="end-msg" class="text-xl mb-6 text-slate-600"></p>
-                    <button onclick="showPage('learn')" class="bg-orange-400 text-white px-8 py-3 rounded-full font-bold btn-tap">
-                        Volver a estudiar
+                <div class="space-y-6">
+                    <div>
+                        <span class="block text-xs font-bold text-rose-500 uppercase tracking-widest mb-2 text-center md:text-left"><i class="fas fa-clock mr-1"></i> 1. Choose Time Clue (Adverb)</span>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start" id="bank-adverbs"></div>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-emerald-500 uppercase tracking-widest mb-2 text-center md:text-left"><i class="fas fa-user mr-1"></i> 2. Choose Person (Subject)</span>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start" id="bank-subjects"></div>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-indigo-500 uppercase tracking-widest mb-2 text-center md:text-left"><i class="fas fa-bolt mr-1"></i> 3. Choose Conjugation</span>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start" id="bank-conjugations"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="checkBuilderSentence()" class="px-8 py-3.5 bg-green-500 hover:bg-green-600 text-white rounded-2xl font-bold shadow-md btn-tap flex items-center justify-center gap-2"><i class="fas fa-check-circle"></i> Check Sentence</button>
+                    <button onclick="speakBuilderSentence()" class="px-8 py-3.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-2xl font-bold shadow-md btn-tap flex items-center justify-center gap-2"><i class="fas fa-volume-up"></i> Listen Sentence</button>
+                    <button onclick="resetBuilder()" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-2xl font-bold btn-tap flex items-center justify-center gap-2"><i class="fas fa-undo"></i> Clear All</button>
+                </div>
+
+                <div id="builder-feedback" class="hidden mt-6 p-5 rounded-2xl text-center border-2 transition-all"></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: NICKY'S GAMIFIED QUIZ HUB -->
+        <div id="page-quiz" class="hidden space-y-8">
+            
+            <!-- Quiz Selection Screen -->
+            <div id="quiz-selection-screen" class="space-y-6">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <h2 class="text-3xl font-extrabold text-orange-600">🏆 Nicky's Training Arena</h2>
+                    <p class="text-slate-500 text-sm">Select any of the <b>16 specialized quizzes</b>. Each quiz has exactly 20 randomized questions to help you master verbs, vocabulary, genders, and articles!</p>
+                </div>
+
+                <!-- 16 Quizzes Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="quiz-hub-grid">
+                    <!-- Generated Dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Quiz Game Room Console -->
+            <div id="quiz-game-console" class="hidden max-w-2xl mx-auto bg-white rounded-[2.5rem] p-6 md:p-8 shadow-xl border-4 border-orange-200 relative">
+                
+                <!-- Top Status Header -->
+                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-2xl mb-4">
+                    <button onclick="exitActiveQuiz()" class="text-slate-400 hover:text-red-500 transition-colors text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-red-50 btn-tap">
+                        <i class="fas fa-times-circle mr-1"></i> Exit Quiz
+                    </button>
+                    <span id="q-active-title" class="text-orange-600 font-bold text-sm">Quiz Active</span>
+                    <span id="active-score" class="text-emerald-600 font-extrabold text-sm">Score: 0 / 20</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 rounded-full h-3.5 mb-6">
+                    <div id="active-progress-bar" class="bg-gradient-to-r from-orange-400 to-amber-500 h-3.5 rounded-full transition-all duration-300" style="width: 5%;"></div>
+                </div>
+
+                <!-- Question Prompt Box -->
+                <div class="p-6 bg-amber-50/50 rounded-2xl border-2 border-amber-100 text-center relative mb-6">
+                    <button onclick="speakActiveQuestion()" class="absolute top-3 right-3 text-orange-400 hover:text-orange-600 p-2 rounded-full hover:bg-orange-100 transition-all btn-tap">
+                        <i class="fas fa-volume-up text-lg"></i>
+                    </button>
+                    <div id="active-question-text" class="text-2xl font-bold text-slate-700 max-w-md mx-auto mt-2 leading-relaxed">Question text goes here?</div>
+                    <p id="active-question-translation" class="text-xs text-slate-400 italic mt-2">English translation</p>
+                </div>
+
+                <!-- MCQ Answer Buttons Grid -->
+                <div id="active-answer-options" class="grid grid-cols-1 gap-3">
+                    <!-- JS populated option buttons -->
+                </div>
+
+                <!-- Explanation Feedback Bar -->
+                <div id="active-feedback-bar" class="hidden mt-6 p-4 rounded-xl text-center border text-sm font-semibold transition-all"></div>
+            </div>
+
+            <!-- Quiz Score Summary Screen -->
+            <div id="quiz-summary-screen" class="hidden max-w-lg mx-auto bg-white rounded-[2.5rem] p-8 shadow-xl border-4 border-orange-200 text-center space-y-6">
+                <div class="crown-glow text-6xl text-center inline-block" id="summary-trophy-emoji">🏆</div>
+                <h2 class="text-3xl font-extrabold text-slate-800" id="summary-headline">Excellent Work!</h2>
+                
+                <p class="text-slate-500 text-sm max-w-sm mx-auto" id="summary-detail-text">You completed the test. Let's see your final score!</p>
+                
+                <div class="bg-slate-50 p-4 rounded-2xl max-w-xs mx-auto border border-slate-100">
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Final Score</div>
+                    <div class="text-5xl font-extrabold text-orange-500 mt-1" id="summary-score-ratio">18 / 20</div>
+                    <div class="text-[11px] text-slate-400 font-semibold mt-2" id="summary-highscore-alert">New High Score! 🎖️</div>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="restartActiveQuiz()" class="px-6 py-3 bg-orange-400 hover:bg-orange-500 text-white font-bold rounded-2xl btn-tap shadow-md transition-all">
+                        <i class="fas fa-redo-alt mr-2"></i> Try Again
+                    </button>
+                    <button onclick="exitActiveQuiz()" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl btn-tap transition-all">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Hub
                     </button>
                 </div>
             </div>
+
         </div>
     </main>
 
     <script>
-        // Configuración de los verbos en Español Latino (Ustedes / Ellos se unifican)
-        const verbs = [
-            { 
-                word: "saltar", emoji: "🦘", color: "bg-blue-50", border: "border-blue-200", text: "text-blue-600",
-                present: { yo: "salto", tú: "saltas", él: "salta", nosotros: "saltamos", ustedes: "saltan", ellos: "saltan" },
-                past: { yo: "salté", tú: "saltaste", él: "saltó", nosotros: "saltamos", ustedes: "saltaron", ellos: "saltaron" }
+        // --- 1. COMPREHENSIVE DATABASES ---
+        
+        // Verb Categories Database
+        const categories = [
+            {
+                id: "customer_service", name: "Customer Service", subtitle: "Atención al Cliente 🤝", color: "bg-blue-500",
+                verbs: [
+                    { word: "atender", emoji: "🛎️", trans: "attend / serve", tag: "Stem change e->ie" },
+                    { word: "servir", emoji: "🍽️", trans: "serve", tag: "Stem change e->i" },
+                    { word: "ayudar", emoji: "🤝", trans: "help", tag: "Regular -AR" },
+                    { word: "ofrecer", emoji: "🤲", trans: "offer", tag: "Yo form -zco" },
+                    { word: "recomendar", emoji: "🗣️", trans: "recommend", tag: "Stem change e->ie" },
+                    { word: "sugerir", emoji: "💡", trans: "suggest", tag: "Stem change e->ie / past e->i" },
+                    { word: "explicar", emoji: "👨‍🏫", trans: "explain", tag: "Yo past -qué" },
+                    { word: "responder", emoji: "💬", trans: "answer", tag: "Regular -ER" },
+                    { word: "saludar", emoji: "👋", trans: "greet", tag: "Regular -AR" },
+                    { word: "despedir", emoji: "👋", trans: "say goodbye", tag: "Stem change e->i" },
+                    { word: "cobrar", emoji: "💵", trans: "charge / collect", tag: "Regular -AR" },
+                    { word: "dar", emoji: "🎁", trans: "give", tag: "Irregular" },
+                    { word: "recibir", emoji: "📥", trans: "receive", tag: "Regular -IR" },
+                    { word: "entregar", emoji: "📦", trans: "deliver", tag: "Yo past -gué" },
+                    { word: "preparar", emoji: "🍳", trans: "prepare", tag: "Regular -AR" },
+                    { word: "arreglar", emoji: "🔧", trans: "fix / tidy", tag: "Regular -AR" },
+                    { word: "reemplazar", emoji: "🔄", trans: "replace", tag: "Yo past -cé" },
+                    { word: "solucionar", emoji: "✅", trans: "solve", tag: "Regular -AR" },
+                    { word: "disculparse", emoji: "🙏", trans: "apologize", tag: "Reflexive" },
+                    { word: "agradecer", emoji: "💖", trans: "thank", tag: "Yo form -zco" },
+                    { word: "preguntar", emoji: "❓", trans: "ask a question", tag: "Regular -AR" },
+                    { word: "escuchar", emoji: "👂", trans: "listen", tag: "Regular -AR" },
+                    { word: "repetir", emoji: "🔁", trans: "repeat", tag: "Stem change e->i" },
+                    { word: "confirmar", emoji: "✓", trans: "confirm", tag: "Regular -AR" },
+                    { word: "avisar", emoji: "🔔", trans: "warn / notify", tag: "Regular -AR" },
+                    { word: "prometer", emoji: "🤙", trans: "promise", tag: "Regular -ER" },
+                    { word: "mostrar", emoji: "🖼️", trans: "show", tag: "Stem change o->ue" }
+                ]
             },
-            { 
-                word: "comer", emoji: "🍕", color: "bg-red-50", border: "border-red-200", text: "text-red-600",
-                present: { yo: "como", tú: "comes", él: "come", nosotros: "comemos", ustedes: "comen", ellos: "comen" },
-                past: { yo: "comí", tú: "comiste", él: "comió", nosotros: "comimos", ustedes: "comieron", ellos: "comieron" }
+            {
+                id: "sales_finance", name: "Sales & Finance", subtitle: "Ventas y Finanzas 💰", color: "bg-emerald-500",
+                verbs: [
+                    { word: "vender", emoji: "🏷️", trans: "sell", tag: "Regular -ER" },
+                    { word: "comprar", emoji: "🛒", trans: "buy", tag: "Regular -AR" },
+                    { word: "pagar", emoji: "💳", trans: "pay", tag: "Yo past -gué" },
+                    { word: "cobrar", emoji: "💰", trans: "charge", tag: "Regular -AR" },
+                    { word: "calcular", emoji: "🧮", trans: "calculate", tag: "Regular -AR" },
+                    { word: "sumar", emoji: "➕", trans: "add", tag: "Regular -AR" },
+                    { word: "restar", emoji: "➖", trans: "subtract", tag: "Regular -AR" },
+                    { word: "contar", emoji: "🔢", trans: "count", tag: "Stem change o->ue" },
+                    { word: "cambiar", emoji: "💱", trans: "exchange / change", tag: "Regular -AR" },
+                    { word: "devolver", emoji: "🛍️", trans: "return (an item)", tag: "Stem change o->ue" },
+                    { word: "registrar", emoji: "📝", trans: "register / log", tag: "Regular -AR" },
+                    { word: "imprimir", emoji: "🖨️", trans: "print", tag: "Regular -IR" },
+                    { word: "anotar", emoji: "✍️", trans: "note down", tag: "Regular -AR" },
+                    { word: "revisar", emoji: "🔍", trans: "review / inspect", tag: "Regular -AR" },
+                    { word: "autorizar", emoji: "🔓", trans: "authorize", tag: "Yo past -cé" },
+                    { word: "aprobar", emoji: "👍", trans: "approve", tag: "Stem change o->ue" },
+                    { word: "negociar", emoji: "🤝", trans: "negotiate", tag: "Regular -AR" },
+                    { word: "promocionar", emoji: "📣", trans: "promote", tag: "Regular -AR" },
+                    { word: "anunciar", emoji: "📢", trans: "announce", tag: "Regular -AR" },
+                    { word: "convencer", emoji: "🧠", trans: "convince", tag: "Yo form -zco" }
+                ]
             },
-            { 
-                word: "correr", emoji: "🏃‍♀️", color: "bg-green-50", border: "border-green-200", text: "text-green-600",
-                present: { yo: "corro", tú: "corres", él: "corre", nosotros: "corremos", ustedes: "corren", ellos: "corren" },
-                past: { yo: "corrí", tú: "corriste", él: "corrió", nosotros: "corrimos", ustedes: "corrieron", ellos: "corrieron" }
+            {
+                id: "kitchen_food", name: "Kitchen & Food", subtitle: "Cocina y Alimentos 🍳", color: "bg-red-500",
+                verbs: [
+                    { word: "mezclar", emoji: "🥣", trans: "mix", tag: "Regular -AR" },
+                    { word: "llenar", emoji: "🥛", trans: "fill", tag: "Regular -AR" },
+                    { word: "vaciar", emoji: "🫗", trans: "empty", tag: "Irregular stress" },
+                    { word: "limpiar", emoji: "🧹", trans: "clean", tag: "Regular -AR" },
+                    { word: "lavar", emoji: "🧼", trans: "wash", tag: "Regular -AR" },
+                    { word: "desinfectar", emoji: "✨", trans: "disinfect", tag: "Regular -AR" },
+                    { word: "congelar", emoji: "❄️", trans: "freeze", tag: "Regular -AR" },
+                    { word: "enfriar", emoji: "🧊", trans: "cool down", tag: "Irregular stress" },
+                    { word: "calentar", emoji: "🔥", trans: "heat up", tag: "Stem change e->ie" },
+                    { word: "medir", emoji: "📏", trans: "measure", tag: "Stem change e->i" },
+                    { word: "pesar", emoji: "⚖️", trans: "weigh", tag: "Regular -AR" },
+                    { word: "cortar", emoji: "🔪", trans: "cut", tag: "Regular -AR" },
+                    { word: "abrir", emoji: "🔓", trans: "open", tag: "Regular -IR" },
+                    { word: "cerrar", emoji: "🔒", trans: "close", tag: "Stem change e->ie" },
+                    { word: "apretar", emoji: "✊", trans: "squeeze / tighten", tag: "Stem change e->ie" },
+                    { word: "jalar", emoji: "⬅️", trans: "pull", tag: "Regular -AR" },
+                    { word: "empujar", emoji: "➡️", trans: "push", tag: "Regular -AR" },
+                    { word: "verter", emoji: "🫖", trans: "pour", tag: "Stem change e->ie" },
+                    { word: "batir", emoji: "🌪️", trans: "whisk", tag: "Regular -IR" },
+                    { word: "servir", emoji: "🍽️", trans: "serve", tag: "Stem change e->i" },
+                    { word: "decorar", emoji: "🍒", trans: "decorate", tag: "Regular -AR" },
+                    { word: "agregar", emoji: "➕", trans: "add", tag: "Yo past -gué" },
+                    { word: "quitar", emoji: "➖", trans: "remove", tag: "Regular -AR" },
+                    { word: "probar", emoji: "😋", trans: "taste / try", tag: "Stem change o->ue" }
+                ]
             },
-            { 
-                word: "sonreír", emoji: "😊", color: "bg-yellow-50", border: "border-yellow-200", text: "text-yellow-600",
-                present: { yo: "sonrío", tú: "sonríes", él: "sonríe", nosotros: "sonreímos", ustedes: "sonríen", ellos: "sonríen" },
-                past: { yo: "sonreí", tú: "sonreíste", él: "sonrió", nosotros: "sonreímos", ustedes: "sonrieron", ellos: "sonrieron" }
+            {
+                id: "driving_vehicles", name: "Driving & Vehicles", subtitle: "Conducción y Vehículos 🚗", color: "bg-indigo-500",
+                verbs: [
+                    { word: "conducir", emoji: "🚗", trans: "drive", tag: "Irregular" },
+                    { word: "estacionar", emoji: "🅿️", trans: "park", tag: "Regular -AR" },
+                    { word: "arrancar", emoji: "🔑", trans: "start engine", tag: "Yo past -qué" },
+                    { word: "frenar", emoji: "🛑", trans: "brake", tag: "Regular -AR" },
+                    { word: "acelerar", emoji: "⚡", trans: "accelerate", tag: "Regular -AR" },
+                    { word: "girar", emoji: "🔄", trans: "turn", tag: "Regular -AR" },
+                    { word: "inspeccionar", emoji: "🕵️", trans: "inspect", tag: "Regular -AR" },
+                    { word: "cargar", emoji: "🔋", trans: "load / charge", tag: "Yo past -gué" },
+                    { word: "descargar", emoji: "📦", trans: "unload", tag: "Yo past -gué" },
+                    { word: "mover", emoji: "📦", trans: "move (object)", tag: "Stem change o->ue" },
+                    { word: "ajustar", emoji: "🔧", trans: "adjust", tag: "Regular -AR" },
+                    { word: "encender", emoji: "💡", trans: "turn on", tag: "Stem change e->ie" },
+                    { word: "apagar", emoji: "🔌", trans: "turn off", tag: "Yo past -gué" },
+                    { word: "reparar", emoji: "🛠️", trans: "repair", tag: "Regular -AR" },
+                    { word: "mantener", emoji: "🛡️", trans: "maintain", tag: "Irregular" },
+                    { word: "asegurar", emoji: "🔒", trans: "secure", tag: "Regular -AR" },
+                    { word: "bloquear", emoji: "🚫", trans: "block / lock", tag: "Regular -AR" },
+                    { word: "ubicar", emoji: "📍", trans: "locate", tag: "Yo past -qué" },
+                    { word: "viajar", emoji: "✈️", trans: "travel", tag: "Regular -AR" },
+                    { word: "recorrer", emoji: "🗺️", trans: "travel through", tag: "Regular -ER" }
+                ]
             },
-            { 
-                word: "comprar", emoji: "🛒", color: "bg-purple-50", border: "border-purple-200", text: "text-purple-600",
-                present: { yo: "compro", tú: "compras", él: "compra", nosotros: "compramos", ustedes: "compran", ellos: "compran" },
-                past: { yo: "compré", tú: "compraste", él: "compró", nosotros: "compramos", ustedes: "compraron", ellos: "compraron" }
+            {
+                id: "cleaning_house", name: "Cleaning & Housework", subtitle: "Limpieza y Orden 🧹", color: "bg-fuchsia-500",
+                verbs: [
+                    { word: "limpiar", emoji: "🧹", trans: "clean", tag: "Regular -AR" },
+                    { word: "lavar", emoji: "🧼", trans: "wash", tag: "Regular -AR" },
+                    { word: "secar", emoji: "💨", trans: "dry", tag: "Yo past -qué" },
+                    { word: "desinfectar", emoji: "✨", trans: "disinfect", tag: "Regular -AR" },
+                    { word: "pulir", emoji: "✨", trans: "polish", tag: "Regular -IR" },
+                    { word: "barrer", emoji: "🧹", trans: "sweep", tag: "Regular -ER" },
+                    { word: "trapear", emoji: "🪣", trans: "mop", tag: "Regular -AR" },
+                    { word: "enjuagar", emoji: "🚿", trans: "rinse", tag: "Yo past -gué" },
+                    { word: "frotar", emoji: "🧽", trans: "scrub", tag: "Regular -AR" },
+                    { word: "organizar", emoji: "📁", trans: "organize", tag: "Yo past -cé" },
+                    { word: "ordenar", emoji: "📦", trans: "tidy up", tag: "Regular -AR" },
+                    { word: "recoger", emoji: "🗑️", trans: "pick up", tag: "Yo present -jo" },
+                    { word: "botar", emoji: "🗑️", trans: "throw away", tag: "Regular -AR" },
+                    { word: "reemplazar", emoji: "🔄", trans: "replace", tag: "Yo past -cé" },
+                    { word: "ajustar", emoji: "🔧", trans: "adjust", tag: "Regular -AR" },
+                    { word: "aflojar", emoji: "🔓", trans: "loosen", tag: "Regular -AR" },
+                    { word: "apretar", emoji: "✊", trans: "tighten", tag: "Stem change e->ie" }
+                ]
             },
-            { 
-                word: "vender", emoji: "🏷️", color: "bg-pink-50", border: "border-pink-200", text: "text-pink-600",
-                present: { yo: "vendo", tú: "vendes", él: "vende", nosotros: "vendemos", ustedes: "venden", ellos: "venden" },
-                past: { yo: "vendí", tú: "vendiste", él: "vendió", nosotros: "vendimos", ustedes: "vendieron", ellos: "vendieron" }
+            {
+                id: "communication", name: "Communication", subtitle: "Comunicación 🗣️", color: "bg-teal-500",
+                verbs: [
+                    { word: "decir", emoji: "🗣️", trans: "say / tell", tag: "Irregular" },
+                    { word: "hablar", emoji: "💬", trans: "talk / speak", tag: "Regular -AR" },
+                    { word: "preguntar", emoji: "❓", trans: "ask", tag: "Regular -AR" },
+                    { word: "responder", emoji: "💬", trans: "answer", tag: "Regular -ER" },
+                    { word: "explicar", emoji: "👨‍🏫", trans: "explain", tag: "Yo past -qué" },
+                    { word: "comentar", emoji: "💬", trans: "comment", tag: "Regular -AR" },
+                    { word: "avisar", emoji: "🔔", trans: "notify", tag: "Regular -AR" },
+                    { word: "informar", emoji: "ℹ️", trans: "inform", tag: "Regular -AR" },
+                    { word: "describir", emoji: "📋", trans: "describe", tag: "Regular -IR" },
+                    { word: "repetir", emoji: "🔁", trans: "repeat", tag: "Stem change e->i" },
+                    { word: "confirmar", emoji: "✓", trans: "confirm", tag: "Regular -AR" },
+                    { word: "anunciar", emoji: "📢", trans: "announce", tag: "Regular -AR" },
+                    { word: "mencionar", emoji: "💬", trans: "mention", tag: "Regular -AR" },
+                    { word: "recordar", emoji: "🧠", trans: "remember", tag: "Stem change o->ue" },
+                    { word: "practicar", emoji: "🏋️", trans: "practice", tag: "Yo past -qué" },
+                    { word: "conversar", emoji: "🗣️", trans: "chat", tag: "Regular -AR" },
+                    { word: "llamar", emoji: "📞", trans: "call", tag: "Regular -AR" },
+                    { word: "pedir", emoji: "🙋", trans: "request", tag: "Stem change e->i" },
+                    { word: "ofrecer", emoji: "🤲", trans: "offer", tag: "Yo form -zco" },
+                    { word: "aclarar", emoji: "☀️", trans: "clarify", tag: "Regular -AR" }
+                ]
             },
-            { 
-                word: "manejar", emoji: "🚗", color: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-600",
-                present: { yo: "manejo", tú: "manejas", él: "maneja", nosotros: "manejamos", ustedes: "manejan", ellos: "manejan" },
-                past: { yo: "manejé", tú: "manejaste", él: "manejó", nosotros: "manejamos", ustedes: "manejaron", ellos: "manejaron" }
+            {
+                id: "schedules_time", name: "Schedules & Time", subtitle: "Horarios y Agenda 📅", color: "bg-violet-500",
+                verbs: [
+                    { word: "llegar", emoji: "🏁", trans: "arrive", tag: "Yo past -gué" },
+                    { word: "salir", emoji: "🚪", trans: "leave", tag: "Irregular" },
+                    { word: "empezar", emoji: "🏁", trans: "start", tag: "Stem change e->ie" },
+                    { word: "terminar", emoji: "🏁", trans: "finish", tag: "Regular -AR" },
+                    { word: "continuar", emoji: "➡️", trans: "continue", tag: "Irregular stress" },
+                    { word: "esperar", emoji: "⏳", trans: "wait / hope", tag: "Regular -AR" },
+                    { word: "tardar", emoji: "⏳", trans: "take long", tag: "Regular -AR" },
+                    { word: "planear", emoji: "📅", trans: "plan", tag: "Regular -AR" },
+                    { word: "organizar", emoji: "📂", trans: "organize", tag: "Yo past -cé" },
+                    { word: "preparar", emoji: "🍳", trans: "prepare", tag: "Regular -AR" },
+                    { word: "revisar", emoji: "🔍", trans: "review", tag: "Regular -AR" },
+                    { word: "cambiar", emoji: "🔄", trans: "change", tag: "Regular -AR" },
+                    { word: "mejorar", emoji: "📈", trans: "improve", tag: "Regular -AR" },
+                    { word: "practicar", emoji: "🏋️", trans: "practice", tag: "Yo past -qué" },
+                    { word: "entrenar", emoji: "🏃‍♀️", trans: "train", tag: "Regular -AR" }
+                ]
             },
-            { 
-                word: "hacer", emoji: "🛠️", color: "bg-orange-50", border: "border-orange-200", text: "text-orange-600",
-                present: { yo: "hago", tú: "haces", él: "hace", nosotros: "hacemos", ustedes: "hacen", ellos: "hacen" },
-                past: { yo: "hice", tú: "hiciste", él: "hizo", nosotros: "hicimos", ustedes: "hicieron", ellos: "hicieron" }
+            {
+                id: "basic_verbs", name: "Basic Verbs", subtitle: "Verbos Básicos 🌟", color: "bg-amber-500",
+                verbs: [
+                    { word: "tener", emoji: "🔑", trans: "have", tag: "Irregular" },
+                    { word: "ser", emoji: "👤", trans: "be (permanent)", tag: "Irregular" },
+                    { word: "estar", emoji: "📍", trans: "be (temporary)", tag: "Irregular" },
+                    { word: "ir", emoji: "🚀", trans: "go", tag: "Irregular" },
+                    { word: "venir", emoji: "🚪", trans: "come", tag: "Irregular" },
+                    { word: "poder", emoji: "💪", trans: "be able to", tag: "Irregular" },
+                    { word: "necesitar", emoji: "⚠️", trans: "need", tag: "Regular -AR" },
+                    { word: "querer", emoji: "❤️", trans: "want", tag: "Irregular" },
+                    { word: "gustar", emoji: "👍", trans: "like", tag: "Regular -AR" },
+                    { word: "usar", emoji: "🛠️", trans: "use", tag: "Regular -AR" },
+                    { word: "ver", emoji: "👁️", trans: "see", tag: "Irregular" },
+                    { word: "mirar", emoji: "👀", trans: "look at", tag: "Regular -AR" },
+                    { word: "encontrar", emoji: "🔍", trans: "find", tag: "Stem change o->ue" },
+                    { word: "buscar", emoji: "🔎", trans: "search", tag: "Yo past -qué" },
+                    { word: "trabajar", emoji: "💼", trans: "work", tag: "Regular -AR" },
+                    { word: "mover", emoji: "📦", trans: "move", tag: "Stem change o->ue" },
+                    { word: "pensar", emoji: "🧠", trans: "think", tag: "Stem change e->ie" },
+                    { word: "intentar", emoji: "🎯", trans: "try", tag: "Regular -AR" },
+                    { word: "aprender", emoji: "📚", trans: "learn", tag: "Regular -ER" },
+                    { word: "enseñar", emoji: "👨‍🏫", trans: "teach", tag: "Regular -AR" }
+                ]
             }
         ];
 
-        let currentTense = 'present'; // Tensión por defecto: presente
+        // Unique flat verb compiled list
+        const allVerbsFlat = [];
+        categories.forEach(cat => {
+            cat.verbs.forEach(v => {
+                if (!allVerbsFlat.some(fv => fv.word === v.word)) {
+                    allVerbsFlat.push({ word: v.word, emoji: v.emoji, trans: v.trans, tag: v.tag, categoryId: cat.id });
+                }
+            });
+        });
 
-        // --- Audio Function (Enhanced for Latin Spanish) ---
-        function speak(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SynthesisVoice(text);
+        // Expanded Vocab Database (9 Categories of Nouns)
+        const vocabCategories = [
+            {
+                id: "icecream_shop", name: "Ice Cream Shop", subtitle: "Heladería 🍦", color: "border-pink-200 bg-pink-50/50",
+                nouns: [
+                    { word: "helado", trans: "ice cream", emoji: "🍦", gender: "M", plural: false },
+                    { word: "mezcla", trans: "mixture", emoji: "🥣", gender: "F", plural: false },
+                    { word: "vainilla", trans: "vanilla", emoji: "🌼", gender: "F", plural: false },
+                    { word: "chocolate", trans: "chocolate", emoji: "🍫", gender: "M", plural: false },
+                    { word: "fresa", trans: "strawberry", emoji: "🍓", gender: "F", plural: false },
+                    { word: "mango", trans: "mango", emoji: "🥭", gender: "M", plural: false },
+                    { word: "cono", trans: "cone", emoji: "🍦", gender: "M", plural: false },
+                    { word: "vaso", trans: "cup / glass", emoji: "🥛", gender: "M", plural: false },
+                    { word: "taza", trans: "cup / mug", emoji: "☕", gender: "F", plural: false },
+                    { word: "sundae", trans: "sundae", emoji: "🍨", gender: "M", plural: false },
+                    { word: "banana split", trans: "banana split", emoji: "🍌", gender: "M", plural: false },
+                    { word: "batido", trans: "milkshake", emoji: "🥤", gender: "M", plural: false },
+                    { word: "malteada", trans: "malt milkshake", emoji: "🥤", gender: "F", plural: false },
+                    { word: "nieve", trans: "shaved ice / snow", emoji: "🍧", gender: "F", plural: false },
+                    { word: "toppings", trans: "toppings", emoji: "🍬", gender: "M", plural: true },
+                    { word: "sprinkles", trans: "sprinkles", emoji: "✨", gender: "M", plural: true },
+                    { word: "sirope", trans: "syrup", emoji: "🍯", gender: "M", plural: false },
+                    { word: "caramelo", trans: "caramel", emoji: "🍬", gender: "M", plural: false },
+                    { word: "chocolate líquido", trans: "fudge / chocolate syrup", emoji: "🍫", gender: "M", plural: false },
+                    { word: "fresa líquida", trans: "strawberry syrup", emoji: "🍓", gender: "F", plural: false },
+                    { word: "nueces", trans: "nuts", emoji: "🥜", gender: "F", plural: true },
+                    { word: "galletas", trans: "cookies", emoji: "🍪", gender: "F", plural: true },
+                    { word: "cerezas", trans: "cherries", emoji: "🍒", gender: "F", plural: true },
+                    { word: "crema batida", trans: "whipped cream", emoji: "🍦", gender: "F", plural: false },
+                    { word: "leche", trans: "milk", emoji: "🥛", gender: "F", plural: false },
+                    { word: "azúcar", trans: "sugar", emoji: "🧂", gender: "M", plural: false },
+                    { word: "hielo", trans: "ice", emoji: "🧊", gender: "M", plural: false },
+                    { word: "mezcla suave", trans: "soft-serve mix", emoji: "🍦", gender: "F", plural: false },
+                    { word: "sabor", trans: "flavor", emoji: "😋", gender: "M", plural: false },
+                    { word: "porción", trans: "portion / serving", emoji: "🍰", gender: "F", plural: false }
+                ]
+            },
+            {
+                id: "machines_tools", name: "Machines & Tools", subtitle: "Máquinas e Instrumentos ⚙️", color: "border-slate-200 bg-slate-50/50",
+                nouns: [
+                    { word: "máquina", trans: "machine", emoji: "⚙️", gender: "F", plural: false },
+                    { word: "compresor", trans: "compressor", emoji: "💨", gender: "M", plural: false },
+                    { word: "motor", trans: "motor / engine", emoji: "⚙️", gender: "M", plural: false },
+                    { word: "palanca", trans: "lever", emoji: "🕹️", gender: "F", plural: false },
+                    { word: "boquilla", trans: "nozzle", emoji: "💧", gender: "F", plural: false },
+                    { word: "manguera", trans: "hose", emoji: "🚰", gender: "F", plural: false },
+                    { word: "filtro", trans: "filter", emoji: "☕", gender: "M", plural: false },
+                    { word: "tanque", trans: "tank", emoji: "🛢️", gender: "M", plural: false },
+                    { word: "válvula", trans: "valve", emoji: "🚰", gender: "F", plural: false },
+                    { word: "medidor", trans: "gauge / meter", emoji: "⏱️", gender: "M", plural: false },
+                    { word: "termómetro", trans: "thermometer", emoji: "🌡️", gender: "M", plural: false },
+                    { word: "cuchara", trans: "spoon", emoji: "🥄", gender: "F", plural: false },
+                    { word: "espátula", trans: "spatula", emoji: "🍳", gender: "F", plural: false },
+                    { word: "dispensador", trans: "dispenser", emoji: "🧼", gender: "M", plural: false },
+                    { word: "bomba", trans: "pump", emoji: "⚓", gender: "F", plural: false },
+                    { word: "contenedor", trans: "container", emoji: "📦", gender: "M", plural: false },
+                    { word: "jarra", trans: "pitcher", emoji: "🫖", gender: "F", plural: false },
+                    { word: "botella", trans: "bottle", emoji: "🍼", gender: "F", plural: false },
+                    { word: "tapa", trans: "lid / cap", emoji: "🪙", gender: "F", plural: false },
+                    { word: "embudo", trans: "funnel", emoji: "🧪", gender: "M", plural: false },
+                    { word: "bandeja", trans: "tray", emoji: "🍱", gender: "F", plural: false },
+                    { word: "cuchillo", trans: "knife", emoji: "🔪", gender: "M", plural: false },
+                    { word: "tijeras", trans: "scissors", emoji: "✂️", gender: "F", plural: true },
+                    { word: "báscula", trans: "weighing scale", emoji: "⚖️", gender: "F", plural: false },
+                    { word: "mezclador", trans: "mixer", emoji: "🎛️", gender: "M", plural: false },
+                    { word: "batidora", trans: "blender / mixer", emoji: "🌪️", gender: "F", plural: false },
+                    { word: "sellador", trans: "sealer", emoji: "✉️", gender: "M", plural: false },
+                    { word: "abridor", trans: "opener", emoji: "🍾", gender: "M", plural: false },
+                    { word: "colador", trans: "colander / strainer", emoji: "🧹", gender: "M", plural: false },
+                    { word: "recipiente", trans: "recipient", emoji: "🥣", gender: "M", plural: false }
+                ]
+            },
+            {
+                id: "truck_parts", name: "Truck Parts", subtitle: "Partes del Camión 🚚", color: "border-blue-200 bg-blue-50/50",
+                nouns: [
+                    { word: "camión", trans: "truck", emoji: "🚚", gender: "M", plural: false },
+                    { word: "cabina", trans: "cabin", emoji: "🏠", gender: "F", plural: false },
+                    { word: "volante", trans: "steering wheel", emoji: "☸️", gender: "M", plural: false },
+                    { word: "asiento", trans: "seat", emoji: "💺", gender: "M", plural: false },
+                    { word: "cinturón", trans: "seatbelt", emoji: "🎗️", gender: "M", plural: false },
+                    { word: "freno", trans: "brake", emoji: "🛑", gender: "M", plural: false },
+                    { word: "acelerador", trans: "accelerator / pedal", emoji: "⚡", gender: "M", plural: false },
+                    { word: "batería", trans: "battery", emoji: "🔋", gender: "F", plural: false },
+                    { word: "llanta", trans: "tire", emoji: "🛞", gender: "F", plural: false },
+                    { word: "espejo", trans: "mirror", emoji: "🪞", gender: "M", plural: false },
+                    { word: "ventana", trans: "window", emoji: "🪟", gender: "F", plural: false },
+                    { word: "puerta", trans: "door", emoji: "🚪", gender: "F", plural: false },
+                    { word: "escalón", trans: "step", emoji: "🪜", gender: "M", plural: false },
+                    { word: "luces", trans: "lights", emoji: "💡", gender: "F", plural: true },
+                    { word: "bocina", trans: "horn", emoji: "📢", gender: "F", plural: false },
+                    { word: "claxon", trans: "claxon", emoji: "🎺", gender: "M", plural: false },
+                    { word: "tanque de gasolina", trans: "gas tank", emoji: "⛽", gender: "M", plural: false },
+                    { word: "generador", trans: "generator", emoji: "⚡", gender: "M", plural: false },
+                    { word: "panel", trans: "dashboard / panel", emoji: "🖥️", gender: "M", plural: false },
+                    { word: "interruptor", trans: "switch", emoji: "🔌", gender: "M", plural: false },
+                    { word: "ventilador", trans: "fan", emoji: "🌀", gender: "M", plural: false },
+                    { word: "aire acondicionado", trans: "air conditioning", emoji: "❄️", gender: "M", plural: false },
+                    { word: "parlante", trans: "speaker", emoji: "🔊", gender: "M", plural: false },
+                    { word: "altavoz", trans: "loudspeaker", emoji: "📢", gender: "M", plural: false },
+                    { word: "bocina musical", trans: "music horn", emoji: "🎵", gender: "F", plural: false },
+                    { word: "toldo", trans: "awning", emoji: "⛺", gender: "M", plural: false },
+                    { word: "techo", trans: "roof", emoji: "🏠", gender: "M", plural: false },
+                    { word: "piso", trans: "floor", emoji: "🪵", gender: "M", plural: false },
+                    { word: "compartimiento", trans: "compartment", emoji: "📥", gender: "M", plural: false }
+                ]
+            },
+            {
+                id: "cleaning_supplies", name: "Cleaning Supplies", subtitle: "Suministros de Limpieza 🧼", color: "border-fuchsia-200 bg-fuchsia-50/50",
+                nouns: [
+                    { word: "jabón", trans: "soap", emoji: "🧼", gender: "M", plural: false },
+                    { word: "desinfectante", trans: "disinfectant", emoji: "🧴", gender: "M", plural: false },
+                    { word: "esponja", trans: "sponge", emoji: "🧽", gender: "F", plural: false },
+                    { word: "trapo", trans: "cleaning rag", emoji: "🧹", gender: "M", plural: false },
+                    { word: "toalla", trans: "towel", emoji: "🧣", gender: "F", plural: false },
+                    { word: "papel", trans: "paper", emoji: "📄", gender: "M", plural: false },
+                    { word: "servilleta", trans: "napkin", emoji: "🧻", gender: "F", plural: false },
+                    { word: "cubeta", trans: "bucket", emoji: "🪣", gender: "F", plural: false },
+                    { word: "agua", trans: "water", emoji: "💧", gender: "M", plural: false },
+                    { word: "cepillo", trans: "brush", emoji: "🧹", gender: "M", plural: false },
+                    { word: "limpiador", trans: "cleaner", emoji: "🧴", gender: "M", plural: false },
+                    { word: "desengrasante", trans: "degreaser", emoji: "🧪", gender: "M", plural: false },
+                    { word: "paño", trans: "cleaning cloth", emoji: "🧹", gender: "M", plural: false },
+                    { word: "guantes", trans: "gloves", emoji: "🧤", gender: "M", plural: true },
+                    { word: "mascarilla", trans: "face mask", emoji: "😷", gender: "F", plural: false },
+                    { word: "bolsa de basura", trans: "trash bag", emoji: "🛍️", gender: "F", plural: false },
+                    { word: "bote de basura", trans: "trash bin", emoji: "🗑️", gender: "M", plural: false },
+                    { word: "escoba", trans: "broom", emoji: "🧹", gender: "F", plural: false },
+                    { word: "recogedor", trans: "dustpan", emoji: "🧹", gender: "M", plural: false },
+                    { word: "mopa", trans: "mop", emoji: "🧹", gender: "F", plural: false },
+                    { word: "spray", trans: "spray", emoji: "💨", gender: "M", plural: false },
+                    { word: "desodorante", trans: "deodorant", emoji: "🧴", gender: "M", plural: false },
+                    { word: "lubricante", trans: "lubricant", emoji: "💧", gender: "M", plural: false },
+                    { word: "herramienta", trans: "tool", emoji: "🔧", gender: "F", plural: false },
+                    { word: "llave inglesa", trans: "wrench", emoji: "🔧", gender: "F", plural: false }
+                ]
+            },
+            {
+                id: "sales_finance_nouns", name: "Sales & Finance Nouns", subtitle: "Dinero y Ventas 💰", color: "border-emerald-200 bg-emerald-50/50",
+                nouns: [
+                    { word: "dinero", trans: "money", emoji: "💵", gender: "M", plural: false },
+                    { word: "cambio", trans: "change / balance", emoji: "🪙", gender: "M", plural: false },
+                    { word: "billete", trans: "banknote / bill", emoji: "💵", gender: "M", plural: false },
+                    { word: "moneda", trans: "coin", emoji: "🪙", gender: "F", plural: false },
+                    { word: "caja registradora", trans: "cash register", emoji: "💸", gender: "F", plural: false },
+                    { word: "recibo", trans: "receipt", emoji: "🧾", gender: "M", plural: false },
+                    { word: "ticket", trans: "ticket", emoji: "🎟️", gender: "M", plural: false },
+                    { word: "precio", trans: "price", emoji: "🏷️", gender: "M", plural: false },
+                    { word: "menú", trans: "menu", emoji: "📋", gender: "M", plural: false },
+                    { word: "lista", trans: "list", emoji: "📋", gender: "F", plural: false },
+                    { word: "promoción", trans: "promotion", emoji: "📢", gender: "F", plural: false },
+                    { word: "descuento", trans: "discount", emoji: "🏷️", gender: "M", plural: false },
+                    { word: "oferta", trans: "deal / offer", emoji: "🤝", gender: "F", plural: false },
+                    { word: "cliente", trans: "customer", emoji: "👤", gender: "M", plural: false },
+                    { word: "fila", trans: "line / queue", emoji: "🚶", gender: "F", plural: false },
+                    { word: "turno", trans: "turn / shift", emoji: "⏱️", gender: "M", plural: false },
+                    { word: "venta", trans: "sale", emoji: "📈", gender: "F", plural: false },
+                    { word: "compra", trans: "purchase", emoji: "🛍️", gender: "F", plural: false },
+                    { word: "pago", trans: "payment", emoji: "💳", gender: "M", plural: false },
+                    { word: "propina", trans: "tip", emoji: "🪙", gender: "F", plural: false },
+                    { word: "tarjeta", trans: "card", emoji: "💳", gender: "F", plural: false },
+                    { word: "efectivo", trans: "cash", emoji: "💵", gender: "M", plural: false },
+                    { word: "total", trans: "total", emoji: "📊", gender: "M", plural: false },
+                    { word: "costo", trans: "cost", emoji: "🏷️", gender: "M", plural: false },
+                    { word: "inventario", trans: "inventory", emoji: "📦", gender: "M", plural: false }
+                ]
+            },
+            {
+                id: "events_settings", name: "Events & Settings", subtitle: "Eventos y Clima 📅", color: "border-purple-200 bg-purple-50/50",
+                nouns: [
+                    { word: "evento", trans: "event", emoji: "🎉", gender: "M", plural: false },
+                    { word: "fiesta", trans: "party", emoji: "🎈", gender: "F", plural: false },
+                    { word: "cumpleaños", trans: "birthday", emoji: "🎂", gender: "M", plural: false },
+                    { word: "parque", trans: "park", emoji: "🌳", gender: "M", plural: false },
+                    { word: "escuela", trans: "school", emoji: "🏫", gender: "F", plural: false },
+                    { word: "cancha", trans: "sports court", emoji: "🏟️", gender: "F", plural: false },
+                    { word: "feria", trans: "fair", emoji: "🎡", gender: "F", plural: false },
+                    { word: "festival", trans: "festival", emoji: "🎸", gender: "M", plural: false },
+                    { word: "barrio", trans: "neighborhood", emoji: "🏡", gender: "M", plural: false },
+                    { word: "calle", trans: "street", emoji: "🛣️", gender: "F", plural: false },
+                    { word: "esquina", trans: "corner", emoji: "🗺️", gender: "F", plural: false },
+                    { word: "ruta", trans: "route / path", emoji: "📍", gender: "F", plural: false },
+                    { word: "parada", trans: "stop", emoji: "🚏", gender: "F", plural: false },
+                    { word: "horario", trans: "schedule", emoji: "📅", gender: "M", plural: false },
+                    { word: "clima", trans: "weather", emoji: "☀️", gender: "M", plural: false },
+                    { word: "lluvia", trans: "rain", emoji: "🌧️", gender: "F", plural: false },
+                    { word: "sol", trans: "sun", emoji: "☀️", gender: "M", plural: false },
+                    { word: "sombra", trans: "shade", emoji: "👤", gender: "F", plural: false },
+                    { word: "música", trans: "music", emoji: "🎵", gender: "F", plural: false },
+                    { word: "anuncio", trans: "announcement", emoji: "📢", gender: "M", plural: false }
+                ]
+            },
+            {
+                id: "customer_care", name: "Customer Care", subtitle: "Atención y Pedidos 📝", color: "border-teal-200 bg-teal-50/50",
+                nouns: [
+                    { word: "orden", trans: "order", emoji: "📝", gender: "F", plural: false },
+                    { word: "pedido", trans: "request", emoji: "📦", gender: "M", plural: false },
+                    { word: "pregunta", trans: "question", emoji: "❓", gender: "F", plural: false },
+                    { word: "respuesta", trans: "answer", emoji: "💬", gender: "F", plural: false },
+                    { word: "saludo", trans: "greeting", emoji: "👋", gender: "M", plural: false },
+                    { word: "despedida", trans: "farewell", emoji: "👋", gender: "F", plural: false },
+                    { word: "explicación", trans: "explanation", emoji: "👨‍🏫", gender: "F", plural: false },
+                    { word: "queja", trans: "complaint", emoji: "😠", gender: "F", plural: false },
+                    { word: "solución", trans: "solution", emoji: "✅", gender: "F", plural: false },
+                    { word: "promesa", trans: "promise", emoji: "🤙", gender: "F", plural: false },
+                    { word: "recomendación", trans: "recommendation", emoji: "🗣️", gender: "F", plural: false },
+                    { word: "mensaje", trans: "message", emoji: "✉️", gender: "M", plural: false },
+                    { word: "aviso", trans: "warning / notice", emoji: "🔔", gender: "M", plural: false },
+                    { word: "información", trans: "information", emoji: "ℹ️", gender: "F", plural: false },
+                    { word: "comentario", trans: "comment", emoji: "💬", gender: "M", plural: false },
+                    { word: "instrucción", trans: "instruction", emoji: "📋", gender: "F", plural: false },
+                    { word: "práctica", trans: "practice", emoji: "🏋️", gender: "F", plural: false },
+                    { word: "conversación", trans: "conversation", emoji: "🗣️", gender: "F", plural: false },
+                    { word: "atención", trans: "attention / care", emoji: "🛎️", gender: "F", plural: false },
+                    { word: "consulta", trans: "consultation / query", emoji: "🔍", gender: "F", plural: false },
+                    { word: "asistencia", trans: "assistance", emoji: "🤝", gender: "F", plural: false },
+                    { word: "servicio", trans: "service", emoji: "🛎️", gender: "M", plural: false }
+                ]
+            },
+            {
+                id: "packaging_utensils", name: "Packaging", subtitle: "Empaque y Utensilios 📦", color: "border-amber-200 bg-amber-50/50",
+                nouns: [
+                    { word: "caja", trans: "box", emoji: "📦", gender: "F", plural: false },
+                    { word: "bolsas", trans: "bags", emoji: "🛍️", gender: "F", plural: true },
+                    { word: "hielo seco", trans: "dry ice", emoji: "❄️", gender: "M", plural: false },
+                    { word: "etiquetas", trans: "labels", emoji: "🏷️", gender: "F", plural: true },
+                    { word: "marcador", trans: "marker", emoji: "🖊️", gender: "M", plural: false },
+                    { word: "libreta", trans: "notebook", emoji: "📔", gender: "F", plural: false },
+                    { word: "clip", trans: "clip", emoji: "📎", gender: "M", plural: false },
+                    { word: "cinta", trans: "tape", emoji: "🎗️", gender: "F", plural: false },
+                    { word: "pegamento", trans: "glue", emoji: "🧴", gender: "M", plural: false },
+                    { word: "papel aluminio", trans: "aluminum foil", emoji: "📄", gender: "M", plural: false },
+                    { word: "plástico", trans: "plastic", emoji: "🥛", gender: "M", plural: false },
+                    { word: "servilletas", trans: "napkins", emoji: "🧻", gender: "F", plural: true },
+                    { word: "pajillas", trans: "straws", emoji: "🥤", gender: "F", plural: true },
+                    { word: "popotes", trans: "straws (MX)", emoji: "🥤", gender: "M", plural: true },
+                    { word: "cucharitas", trans: "small spoons", emoji: "🥄", gender: "F", plural: true },
+                    { word: "tapas", trans: "caps / lids", emoji: "🪙", gender: "F", plural: true },
+                    { word: "bandejas", trans: "trays", emoji: "🍱", gender: "F", plural: true },
+                    { word: "stickers", trans: "stickers", emoji: "🎟️", gender: "M", plural: true },
+                    { word: "cartel", trans: "poster", emoji: "🖼️", gender: "M", plural: false },
+                    { word: "letrero", trans: "sign", emoji: "🚧", gender: "M", plural: false }
+                ]
+            },
+            {
+                id: "safety_tools", name: "Safety & Emergency", subtitle: "Seguridad y Herramientas 🦺", color: "border-red-200 bg-red-50/50",
+                nouns: [
+                    { word: "extintor", trans: "fire extinguisher", emoji: "🧯", gender: "M", plural: false },
+                    { word: "botiquín", trans: "first-aid kit", emoji: "🩹", gender: "M", plural: false },
+                    { word: "linterna", trans: "flashlight", emoji: "🔦", gender: "F", plural: false },
+                    { word: "fusible", trans: "fuse", emoji: "🔌", gender: "M", plural: false },
+                    { word: "cable", trans: "cable", emoji: "🔌", gender: "M", plural: false },
+                    { word: "enchufe", trans: "plug", emoji: "🔌", gender: "M", plural: false },
+                    { word: "toma corriente", trans: "electrical outlet", emoji: "🔌", gender: "M", plural: false },
+                    { word: "protector", trans: "protector", emoji: "🛡️", gender: "M", plural: false },
+                    { word: "candado", trans: "padlock", emoji: "🔒", gender: "M", plural: false },
+                    { word: "llave", trans: "key", emoji: "🔑", gender: "F", plural: false },
+                    { word: "destornillador", trans: "screwdriver", emoji: "🪛", gender: "M", plural: false },
+                    { word: "martillo", trans: "hammer", emoji: "🔨", gender: "M", plural: false },
+                    { word: "alicate", trans: "pliers", emoji: "✂", gender: "M", plural: false },
+                    { word: "cinta aislante", trans: "electrical tape", emoji: "🎗️", gender: "F", plural: false },
+                    { word: "señal", trans: "warning sign", emoji: "⚠️", gender: "F", plural: false },
+                    { word: "reflector", trans: "reflector", emoji: "💡", gender: "M", plural: false },
+                    { word: "chaleco", trans: "safety vest", emoji: "🦺", gender: "M", plural: false },
+                    { word: "casco", trans: "helmet", emoji: "🪖", gender: "M", plural: false },
+                    { word: "alarma", trans: "alarm", emoji: "🚨", gender: "F", plural: false },
+                    { word: "manual", trans: "manual", emoji: "📖", gender: "M", plural: false }
+                ]
             }
-        }
+        ];
 
-        // Wrapper seguro para navegadores
-        function speak(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                const voices = window.speechSynthesis.getVoices();
-                const latinVoice = voices.find(v => 
-                    v.lang === 'es-MX' || v.lang === 'es-US' || v.lang.startsWith('es-419')
-                ) || voices.find(v => v.lang.startsWith('es'));
-                
-                if (latinVoice) utterance.voice = latinVoice;
-                utterance.lang = latinVoice ? latinVoice.lang : 'es-MX';
-                utterance.rate = 0.95;
-                utterance.pitch = 1.0;
-                window.speechSynthesis.speak(utterance);
-            }
-        }
+        // Unique flat nouns compiled list
+        const allNounsFlat = [];
+        vocabCategories.forEach(cat => {
+            cat.nouns.forEach(n => {
+                if(!allNounsFlat.some(fn => fn.word === n.word)){
+                    allNounsFlat.push({ ...n, categoryId: cat.id });
+                }
+            });
+        });
 
-        window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
-
-        // --- Guía desplegable ---
-        function toggleGuide() {
-            const content = document.getElementById('guide-content');
-            const arrow = document.getElementById('guide-arrow');
-            const isHidden = content.classList.contains('hidden');
+        // 16 specialized quizzes manifest
+        const quizzesList = [
+            { id: "present_tense", num: 1, title: "Present Tense verbs", type: "grammar", icon: "🔄", desc: "Conjugate 100+ verbs in Present.", color: "bg-emerald-500" },
+            { id: "past_tense", num: 2, title: "Past Tense verbs", type: "grammar", icon: "⏮️", desc: "Test Preterite past forms.", color: "bg-rose-500" },
+            { id: "future_tense", num: 3, title: "Future Tense verbs", type: "grammar", icon: "⏭️", desc: "Simple Future terminations.", color: "bg-cyan-500" },
+            { id: "mixed_conjugation", num: 4, title: "Mixed Conjugations", type: "grammar", icon: "⚡", desc: "Match time adverbs (ayer, hoy) to correct tense.", color: "bg-orange-500" },
+            { id: "articles_match", num: 5, title: "Articles Matcher", type: "grammar", icon: "🏷️", desc: "Match el, la, los, las correctly.", color: "bg-indigo-500" },
+            { id: "gender_detector", num: 6, title: "Gender Detector", type: "grammar", icon: "❓", desc: "Identify Masculine or Feminine nouns.", color: "bg-fuchsia-500" },
             
-            content.classList.toggle('hidden');
-            if (isHidden) {
-                arrow.classList.add('rotate-180');
-            } else {
-                arrow.classList.remove('rotate-180');
+            { id: "vocab_icecream", num: 7, title: "Ice Cream Shop Vocab", type: "vocab", icon: "🍦", desc: "Helados, toppings, and flavors.", color: "bg-pink-400" },
+            { id: "vocab_machines", num: 8, title: "Trucks & Machinery", type: "vocab", icon: "⚙️", desc: "Tools, engine parts, gauges.", color: "bg-slate-500" },
+            { id: "vocab_money", num: 9, title: "Sales & Money Vocab", type: "vocab", icon: "💵", desc: "Prices, bills, register, and total.", color: "bg-emerald-400" },
+            { id: "vocab_cleaning", num: 10, title: "Cleaning & Pack Vocab", type: "vocab", icon: "🧼", desc: "Soaps, bags, boxes, mops, straws.", color: "bg-fuchsia-400" },
+            { id: "vocab_safety", num: 11, title: "Safety & Events Vocab", type: "vocab", icon: "🦺", desc: "Alarms, helmets, weather, events.", color: "bg-red-400" },
+            
+            { id: "verbs_service", num: 12, title: "Service & Comm Verbs", type: "verbs", icon: "🤝", desc: "Explain, answer, say, repeat, call.", color: "bg-blue-400" },
+            { id: "verbs_sales_kitchen", num: 13, title: "Sales & Kitchen Verbs", type: "verbs", icon: "🍳", desc: "Buy, cook, whisk, mix, pay, negotiate.", color: "bg-amber-500" },
+            { id: "verbs_driving_routine", num: 14, title: "Driving & Vehicle Actions", type: "verbs", icon: "🚗", desc: "Accelerate, park, brake, start.", color: "bg-indigo-400" },
+            { id: "verbs_cleaning_schedules", num: 15, title: "Cleaning & Schedule Verbs", type: "verbs", icon: "🧹", desc: "Mop, sweep, dry, plan, arrive.", color: "bg-purple-400" },
+            { id: "verbs_basics", num: 16, title: "Core Basic Spanish Verbs", type: "verbs", icon: "🌟", desc: "Be, have, go, want, can, need, see.", color: "bg-yellow-500" }
+        ];
+
+        // English translations for Sentence Construction engine
+        const englishTranslations = {
+            atender: { base: "attend / serve", past: "attended", future: "will attend" },
+            servir: { base: "serve", past: "served", future: "will serve" },
+            ayudar: { base: "help", past: "helped", future: "will help" },
+            ofrecer: { base: "offer", past: "offered", future: "will offer" },
+            recomendar: { base: "recommend", past: "recommended", future: "will recommend" },
+            sugerir: { base: "suggest", past: "suggested", future: "will suggest" },
+            explicar: { base: "explain", past: "explained", future: "will explain" },
+            responder: { base: "answer", past: "answered", future: "will answer" },
+            saludar: { base: "greet", past: "greeted", future: "will greet" },
+            despedir: { base: "say goodbye", past: "said goodbye", future: "will say goodbye" },
+            cobrar: { base: "charge / collect", past: "charged", future: "will charge" },
+            dar: { base: "give", past: "gave", future: "will give" },
+            recibir: { base: "receive", past: "received", future: "will receive" },
+            entregar: { base: "deliver", past: "delivered", future: "will deliver" },
+            preparar: { base: "prepare", past: "prepared", future: "will prepare" },
+            arreglar: { base: "fix", past: "fixed", future: "will fix" },
+            reemplazar: { base: "replace", past: "replaced", future: "will replace" },
+            solucionar: { base: "solve", past: "solved", future: "will solve" },
+            disculparse: { base: "apologize", past: "apologized", future: "will apologize" },
+            agradecer: { base: "thank", past: "thanked", future: "will thank" },
+            preguntar: { base: "ask", past: "asked", future: "will ask" },
+            escuchar: { base: "listen", past: "listened", future: "will listen" },
+            repetir: { base: "repeat", past: "repeated", future: "will repeat" },
+            confirmar: { base: "confirm", past: "confirmed", future: "will confirm" },
+            avisar: { base: "warn / notify", past: "warned", future: "will warn" },
+            prometer: { base: "promise", past: "promised", future: "will promise" },
+            mostrar: { base: "show", past: "showed", future: "will show" },
+            vender: { base: "sell", past: "sold", future: "will sell" },
+            comprar: { base: "buy", past: "bought", future: "will buy" },
+            pagar: { base: "pay", past: "paid", future: "will pay" },
+            calcular: { base: "calculate", past: "calculated", future: "will calculate" },
+            sumar: { base: "add", past: "added", future: "will add" },
+            restar: { base: "subtract", past: "subtracted", future: "will subtract" },
+            contar: { base: "count", past: "counted", future: "will count" },
+            cambiar: { base: "change", past: "changed", future: "will change" },
+            devolver: { base: "return", past: "returned", future: "will return" },
+            registrar: { base: "register / log", past: "registered", future: "will register" },
+            imprimir: { base: "print", past: "printed", future: "will print" },
+            anotar: { base: "note down", past: "noted down", future: "will note down" },
+            revisar: { base: "check", past: "checked", future: "will check" },
+            autorizar: { base: "authorize", past: "authorized", future: "will authorize" },
+            aprobar: { base: "approve", past: "approved", future: "will approve" },
+            negociar: { base: "negotiate", past: "negotiated", future: "will negotiate" },
+            promocionar: { base: "promote", past: "promoted", future: "will promote" },
+            anunciar: { base: "announce", past: "announced", future: "will announce" },
+            convencer: { base: "convince", past: "convinced", future: "will convince" },
+            mezclar: { base: "mix", past: "mixed", future: "will mix" },
+            llenar: { base: "fill", past: "filled", future: "will fill" },
+            vaciar: { base: "empty", past: "emptied", future: "will empty" },
+            limpiar: { base: "clean", past: "cleaned", future: "will clean" },
+            lavar: { base: "wash", past: "washed", future: "will wash" },
+            desinfectar: { base: "disinfect", past: "disinfected", future: "will disinfect" },
+            congelar: { base: "freeze", past: "froze", future: "will freeze" },
+            enfriar: { base: "cool", past: "cooled", future: "will cool" },
+            calentar: { base: "heat up", past: "heated up", future: "will heat up" },
+            medir: { base: "measure", past: "measured", future: "will measure" },
+            pesar: { base: "weigh", past: "weighed", future: "will weigh" },
+            cortar: { base: "cut", past: "cut", future: "will cut" },
+            abrir: { base: "open", past: "opened", future: "will open" },
+            cerrar: { base: "close", past: "closed", future: "will close" },
+            apretar: { base: "squeeze", past: "squeezed", future: "will squeeze" },
+            jalar: { base: "pull", past: "pulled", future: "will pull" },
+            empujar: { base: "push", past: "pushed", future: "will push" },
+            verter: { base: "pour", past: "poured", future: "will pour" },
+            batir: { base: "whisk", past: "whisked", future: "will whisk" },
+            decorar: { base: "decorate", past: "decorated", future: "will decorate" },
+            agregar: { base: "add", past: "added", future: "will add" },
+            quitar: { base: "remove", past: "removed", future: "will remove" },
+            probar: { base: "taste / try", past: "tasted", future: "will taste" },
+            conducir: { base: "drive", past: "drove", future: "will drive" },
+            estacionar: { base: "park", past: "parked", future: "will park" },
+            arrancar: { base: "start", past: "started", future: "will start" },
+            frenar: { base: "brake", past: "braked", future: "will brake" },
+            acelerar: { base: "accelerate", past: "accelerated", future: "will accelerate" },
+            girar: { base: "turn", past: "turned", future: "will turn" },
+            inspeccionar: { base: "inspect", past: "inspected", future: "will inspect" },
+            cargar: { base: "load / charge", past: "loaded", future: "will load" },
+            descargar: { base: "unload", past: "unloaded", future: "will unload" },
+            mover: { base: "move", past: "moved", future: "will move" },
+            ajustar: { base: "adjust", past: "adjusted", future: "will adjust" },
+            encender: { base: "turn on", past: "turned on", future: "will turn on" },
+            apagar: { base: "turn off", past: "turned off", future: "will turn off" },
+            reparar: { base: "repair", past: "repaired", future: "will repair" },
+            mantener: { base: "maintain", past: "maintained", future: "will maintain" },
+            asegurar: { base: "secure", past: "secured", future: "will secure" },
+            bloquear: { base: "block / lock", past: "blocked", future: "will block" },
+            ubicar: { base: "locate", past: "located", future: "will locate" },
+            pulir: { base: "polish", past: "polished", future: "will polish" },
+            barrer: { base: "sweep", past: "swept", future: "will sweep" },
+            trapear: { base: "mop", past: "mopped", future: "will mop" },
+            enjuagar: { base: "rinse", past: "rinsed", future: "will rinse" },
+            frotar: { base: "scrub", past: "scrubbed", future: "will scrub" },
+            organizar: { base: "organize", past: "organized", future: "will organize" },
+            ordenar: { base: "tidy up", past: "tidied up", future: "will tidy up" },
+            recoger: { base: "pick up", past: "picked up", future: "will pick up" },
+            botar: { base: "throw away", past: "threw away", future: "will throw away" },
+            aflojar: { base: "loosen", past: "loosened", future: "will loosen" },
+            hablar: { base: "speak / talk", past: "spoke", future: "will speak" },
+            comentar: { base: "comment", past: "commented", future: "will comment" },
+            informar: { base: "inform", past: "informed", future: "will inform" },
+            describir: { base: "describe", past: "described", future: "will describe" },
+            mencionar: { base: "mention", past: "mentioned", future: "will mention" },
+            recordar: { base: "remember", past: "remembered", future: "will remember" },
+            practicar: { base: "practice", past: "practiced", future: "will practice" },
+            conversar: { base: "chat / converse", past: "chatted", future: "will chat" },
+            llamar: { base: "call", past: "called", future: "will call" },
+            pedir: { base: "request / order", past: "requested", future: "will request" },
+            aclarar: { base: "clarify", past: "clarified", future: "will clarify" },
+            llegar: { base: "arrive", past: "arrived", future: "will arrive" },
+            salir: { base: "leave", past: "left", future: "will leave" },
+            empezar: { base: "start", past: "started", future: "will start" },
+            terminar: { base: "finish", past: "finished", future: "will finish" },
+            continuar: { base: "continue", past: "continued", future: "will continue" },
+            esperar: { base: "wait", past: "waited", future: "will wait" },
+            tardar: { base: "take long", past: "took long", future: "will take long" },
+            planear: { base: "plan", past: "planned", future: "will plan" },
+            entrenar: { base: "train", past: "trained", future: "will train" },
+            tener: { base: "have", past: "had", future: "will have" },
+            ser: { base: "be", past: "was", future: "will be" },
+            estar: { base: "be", past: "was", future: "will be" },
+            ir: { base: "go", past: "went", future: "will go" },
+            venir: { base: "come", past: "came", future: "will come" },
+            poder: { base: "be able to", past: "could", future: "will be able to" },
+            necesitar: { base: "need", past: "needed", future: "will need" },
+            querer: { base: "want", past: "wanted", future: "will want" },
+            gustar: { base: "like", past: "liked", future: "will like" },
+            usar: { base: "use", past: "used", future: "will use" },
+            ver: { base: "see", past: "saw", future: "will see" },
+            mirar: { base: "look at", past: "looked at", future: "will look at" },
+            encontrar: { base: "find", past: "found", future: "will find" },
+            buscar: { base: "search", past: "searched", future: "will search" },
+            trabajar: { base: "work", past: "worked", future: "will work" },
+            pensar: { base: "think", past: "thought", future: "will think" },
+            intentar: { base: "try", past: "tried", future: "will try" },
+            aprender: { base: "learn", past: "learned", future: "will learn" },
+            enseñar: { base: "teach", past: "taught", future: "will teach" }
+        };
+
+        // Adverbs for construction & quizzes
+        const adverbsList = [
+            { word: "Ayer", tense: "past", trans: "Yesterday" },
+            { word: "Anoche", tense: "past", trans: "Last night" },
+            { word: "La semana pasada", tense: "past", trans: "Last week" },
+            { word: "Hoy", tense: "present", trans: "Today" },
+            { word: "Ahora", tense: "present", trans: "Now" },
+            { word: "Todos los días", tense: "present", trans: "Every day" },
+            { word: "Mañana", tense: "future", trans: "Tomorrow" },
+            { word: "Pronto", tense: "future", trans: "Soon" },
+            { word: "En el futuro", tense: "future", trans: "In the future" }
+        ];
+
+        const quizAdverbs = {
+            present: [
+                { word: "Hoy", trans: "Today" },
+                { word: "Ahora", trans: "Now" },
+                { word: "En este momento", trans: "Right now" },
+                { word: "Todos los días,", trans: "Every day," }
+            ],
+            past: [
+                { word: "Ayer", trans: "Yesterday" },
+                { word: "Anoche", trans: "Last night" },
+                { word: "La semana pasada,", trans: "Last week," },
+                { word: "El año pasado,", trans: "Last year," }
+            ],
+            future: [
+                { word: "Mañana", trans: "Tomorrow" },
+                { word: "Pronto", trans: "Soon" },
+                { word: "En el futuro,", trans: "In the future," }
+            ]
+        };
+
+
+        // --- 2. GLOBAL STATE SYSTEM ---
+        let currentCategoryFilter = 'all';
+        let currentTense = 'present';
+        
+        let activeVocabCategory = 'all';
+        
+        let activeBuilderCategory = categories[0];
+        let activeBuilderVerb = categories[0].verbs[0];
+        let builderAdverb = null;
+        let builderSubject = null;
+        let builderConjugation = null;
+
+        let activeQuizId = null;
+        let activeQuizQuestions = [];
+        let activeQuestionIndex = 0;
+        let activeScore = 0;
+        let activeQuizAnswered = false;
+
+
+        // --- 3. SAFE STORAGE WRAPPER (Prevents iframe environment storage crashes) ---
+        const safeStorage = {
+            memoryStore: {},
+            getItem(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    return this.memoryStore[key] || null;
+                }
+            },
+            setItem(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (e) {
+                    this.memoryStore[key] = String(value);
+                }
+            }
+        };
+
+
+        // --- 4. CORE UTILITIES (TTS Speak & Noun Conjugators) ---
+        
+        // Native Speech synthesis
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    const voices = window.speechSynthesis.getVoices();
+                    const latinVoice = voices.find(v => 
+                        v.lang === 'es-MX' || v.lang === 'es-US' || v.lang.startsWith('es-419')
+                    ) || voices.find(v => v.lang.startsWith('es'));
+                    
+                    if (latinVoice) utterance.voice = latinVoice;
+                    utterance.lang = latinVoice ? latinVoice.lang : 'es-MX';
+                    utterance.rate = 0.95;
+                    utterance.pitch = 1.0;
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {
+                    console.warn("Speech Synthesis failed to speak:", e);
+                }
             }
         }
 
-        // --- Cambiar de Tiempo (Presente / Pasado) ---
+        // Get correct gender article
+        function getCorrectArticle(noun) {
+            if (noun.plural) {
+                return noun.gender === "M" ? "los" : "las";
+            } else {
+                return noun.gender === "M" ? "el" : "la";
+            }
+        }
+
+        // Complete robust engine conjugate function (Past, Present, Future)
+        function conjugate(verb, tense, pronoun) {
+            const endings = {
+                present: {
+                    ar: { yo: "o", tú: "as", él: "a", nosotros: "amos", ustedes: "an", ellos: "an" },
+                    er: { yo: "o", tú: "es", él: "e", nosotros: "emos", ustedes: "en", ellos: "en" },
+                    ir: { yo: "o", tú: "es", él: "e", nosotros: "imos", ustedes: "en", ellos: "en" }
+                },
+                past: {
+                    ar: { yo: "é", tú: "aste", él: "ó", nosotros: "amos", ustedes: "aron", ellos: "aron" },
+                    er: { yo: "í", tú: "iste", él: "ió", nosotros: "imos", ustedes: "ieron", ellos: "ieron" },
+                    ir: { yo: "í", tú: "iste", él: "ió", nosotros: "imos", ustedes: "ieron", ellos: "ieron" }
+                },
+                future: {
+                    ar: { yo: "é", tú: "ás", él: "á", nosotros: "emos", ustedes: "án", ellos: "án" },
+                    er: { yo: "é", tú: "ás", él: "á", nosotros: "emos", ustedes: "án", ellos: "án" },
+                    ir: { yo: "é", tú: "ás", él: "á", nosotros: "emos", ustedes: "án", ellos: "án" }
+                }
+            };
+
+            let isReflexive = false;
+            let baseVerb = verb;
+            if (verb.endsWith("se")) {
+                isReflexive = true;
+                baseVerb = verb.slice(0, -2);
+            }
+
+            const infinitiveEnding = baseVerb.slice(-2);
+            const stem = baseVerb.slice(0, -2);
+
+            const irregulars = {
+                ser: {
+                    present: { yo: "soy", tú: "eres", él: "es", nosotros: "somos", ustedes: "son", ellos: "son" },
+                    past: { yo: "fui", tú: "fuiste", él: "fue", nosotros: "fuimos", ustedes: "fueron", ellos: "fueron" },
+                    future: { yo: "seré", tú: "serás", él: "será", nosotros: "seremos", ustedes: "serán", ellos: "serán" }
+                },
+                estar: {
+                    present: { yo: "estoy", tú: "estás", él: "está", nosotros: "estamos", ustedes: "están", ellos: "están" },
+                    past: { yo: "estuve", tú: "estuviste", él: "estuvo", nosotros: "estuvimos", ustedes: "estuvieron", ellos: "estuvieron" },
+                    future: { yo: "estaré", tú: "estarás", él: "estará", nosotros: "estaremos", ustedes: "estarán", ellos: "estarán" }
+                },
+                ir: {
+                    present: { yo: "voy", tú: "vas", él: "va", nosotros: "vamos", ustedes: "van", ellos: "van" },
+                    past: { yo: "fui", tú: "fuiste", él: "fue", nosotros: "fuimos", ustedes: "fueron", ellos: "fueron" },
+                    future: { yo: "iré", tú: "irás", él: "irá", nosotros: "iremos", ustedes: "irán", ellos: "irán" }
+                },
+                tener: {
+                    present: { yo: "tengo", tú: "tienes", él: "tiene", nosotros: "tenemos", ustedes: "tienen", ellos: "tienen" },
+                    past: { yo: "tuve", tú: "tuviste", él: "tuvo", nosotros: "tuvimos", ustedes: "tuvieron", ellos: "tuvieron" },
+                    future: { yo: "tendré", tú: "tendrás", él: "tendrá", nosotros: "tendremos", ustedes: "tendrán", ellos: "tendrán" }
+                },
+                hacer: {
+                    present: { yo: "hago", tú: "haces", él: "hace", nosotros: "hacemos", ustedes: "hacen", ellos: "hacen" },
+                    past: { yo: "hice", tú: "hiciste", él: "hizo", nosotros: "hicimos", ustedes: "hicieron", ellos: "hicieron" },
+                    future: { yo: "haré", tú: "harás", él: "hará", nosotros: "haremos", ustedes: "harán", ellos: "harán" }
+                },
+                poder: {
+                    present: { yo: "puedo", tú: "puedes", él: "puede", nosotros: "podemos", ustedes: "pueden", ellos: "pueden" },
+                    past: { yo: "pude", tú: "pudiste", él: "pudo", nosotros: "pudimos", ustedes: "pudieron", ellos: "pudieron" },
+                    future: { yo: "podré", tú: "podrás", él: "podrá", nosotros: "podremos", ustedes: "podrán", ellos: "podrán" }
+                },
+                querer: {
+                    present: { yo: "quiero", tú: "quieres", él: "quiere", nosotros: "queremos", ustedes: "quieren", ellos: "quieren" },
+                    past: { yo: "quise", tú: "quisiste", él: "quiso", nosotros: "quisimos", ustedes: "quisieron", ellos: "quisieron" },
+                    future: { yo: "querré", tú: "querrás", él: "querrá", nosotros: "querremos", ustedes: "querrán", ellos: "querrán" }
+                },
+                venir: {
+                    present: { yo: "vengo", tú: "vienes", él: "viene", nosotros: "venimos", ustedes: "vienen", ellos: "vienen" },
+                    past: { yo: "vine", tú: "viniste", él: "vino", nosotros: "vinimos", ustedes: "vinieron", ellos: "vinieron" },
+                    future: { yo: "vendré", tú: "vendrás", él: "vendrá", nosotros: "vendremos", ustedes: "vendrán", ellos: "vendrán" }
+                },
+                decir: {
+                    present: { yo: "digo", tú: "dices", él: "dice", nosotros: "decimos", ustedes: "dicen", ellos: "dicen" },
+                    past: { yo: "dije", tú: "dijiste", él: "dijo", nosotros: "dijimos", ustedes: "dijeron", ellos: "dijeron" },
+                    future: { yo: "diré", tú: "dirás", él: "dirá", nosotros: "diremos", ustedes: "dirán", ellos: "dirán" }
+                },
+                conducir: {
+                    present: { yo: "conduzco", tú: "conduces", él: "conduce", nosotros: "conducimos", ustedes: "conducen", ellos: "conducen" },
+                    past: { yo: "conduje", tú: "condujiste", él: "condujo", nosotros: "conducimos", ustedes: "condujeron", ellos: "condujeron" },
+                    future: { yo: "conduciré", tú: "conducirás", él: "conducirá", nosotros: "conduciremos", ustedes: "conducirán", ellos: "conducirán" }
+                },
+                dar: {
+                    present: { yo: "doy", tú: "das", él: "da", nosotros: "damos", ustedes: "dan", ellos: "dan" },
+                    past: { yo: "di", tú: "diste", él: "dio", nosotros: "dimos", ustedes: "dieron", ellos: "dieron" },
+                    future: { yo: "daré", tú: "darás", él: "darás", nosotros: "daremos", ustedes: "darán", ellos: "darán" }
+                },
+                ver: {
+                    present: { yo: "veo", tú: "ves", él: "ve", nosotros: "vemos", ustedes: "ven", ellos: "ven" },
+                    past: { yo: "vi", tú: "viste", él: "vio", nosotros: "vimos", ustedes: "vieron", ellos: "vieron" },
+                    future: { yo: "veré", tú: "verás", él: "verá", nosotros: "veremos", ustedes: "verán", ellos: "verán" }
+                },
+                salir: {
+                    present: { yo: "salgo", tú: "sales", él: "sale", nosotros: "salimos", ustedes: "salen", ellos: "salen" },
+                    past: { yo: "salí", tú: "saliste", él: "salió", nosotros: "salimos", ustedes: "salieron", ellos: "salieron" },
+                    future: { yo: "saldré", tú: "saldrás", él: "saldrá", nosotros: "saldremos", ustedes: "saldrán", ellos: "saldrán" }
+                },
+                mantener: {
+                    present: { yo: "mantengo", tú: "mantienes", él: "mantiene", nosotros: "mantenemos", ustedes: "mantienen", ellos: "mantienen" },
+                    past: { yo: "mantuve", tú: "mantuviste", él: "mantuvo", nosotros: "mantuvimos", ustedes: "mantuvieron", ellos: "mantuvieron" },
+                    future: { yo: "mantendré", tú: "mantendrás", él: "mantendrá", nosotros: "mantendremos", ustedes: "mantendrán", ellos: "mantendrán" }
+                }
+            };
+
+            let finalForm = "";
+            if (irregulars[baseVerb]) {
+                finalForm = irregulars[baseVerb][tense][pronoun];
+            } else {
+                let activeStem = stem;
+                if (tense === 'present') {
+                    const o_to_ue = ["mover", "probar", "devolver", "contar", "aprobar", "mostrar", "recordar", "encontrar", "colgar", "soltar", "volar"];
+                    const e_to_ie = ["querer", "empezar", "perder", "pensar", "atender", "recomendar", "sugerir", "encender", "verter", "cerrar", "apretar", "calentar"];
+                    const e_to_i = ["servir", "medir", "repetir", "pedir", "despedir"];
+
+                    if (pronoun !== 'nosotros') {
+                        if (o_to_ue.includes(baseVerb)) {
+                            activeStem = activeStem.replace(/o([^o]*)$/, 'ue$1');
+                        } else if (e_to_ie.includes(baseVerb)) {
+                            activeStem = activeStem.replace(/e([^e]*)$/, 'ie$1');
+                        } else if (e_to_i.includes(baseVerb)) {
+                            activeStem = activeStem.replace(/e([^e]*)$/, 'i$1');
+                        }
+                    }
+                }
+
+                let activePastStem = stem;
+                if (tense === 'past') {
+                    const e_to_i_past = ["sugerir", "servir", "medir", "repetir", "pedir", "despedir"];
+                    if (pronoun === 'él' || pronoun === 'ustedes' || pronoun === 'ellos') {
+                        if (e_to_i_past.includes(baseVerb)) {
+                            activePastStem = activePastStem.replace(/e([^e]*)$/, 'i$1');
+                        }
+                    }
+                }
+
+                if (tense === 'past' && pronoun === 'yo') {
+                    if (baseVerb.endsWith("car")) {
+                        finalForm = stem.slice(0, -1) + "qué";
+                    } else if (baseVerb.endsWith("gar")) {
+                        finalForm = stem.slice(0, -1) + "gué";
+                    } else if (baseVerb.endsWith("zar")) {
+                        finalForm = stem.slice(0, -1) + "cé";
+                    }
+                }
+
+                if (!finalForm && tense === 'present' && pronoun === 'yo') {
+                    if (baseVerb.endsWith("cer") || baseVerb.endsWith("cir")) {
+                        finalForm = stem.slice(0, -1) + "zco";
+                    } else if (baseVerb.endsWith("ger")) {
+                        finalForm = stem.slice(0, -1) + "jo";
+                    }
+                }
+
+                if (!finalForm && tense === 'future') {
+                    finalForm = baseVerb + endings.future[infinitiveEnding][pronoun];
+                }
+
+                if (!finalForm) {
+                    const stemToUse = (tense === 'past') ? activePastStem : activeStem;
+                    finalForm = stemToUse + endings[tense][infinitiveEnding][pronoun];
+                }
+            }
+
+            if (isReflexive) {
+                const reflexivePronouns = { yo: "me", tú: "te", él: "se", nosotros: "nos", ustedes: "se", ellos: "se" };
+                finalForm = `${reflexivePronouns[pronoun]} ${finalForm}`;
+            }
+
+            return finalForm;
+        }
+
+        // Get English helper translations for tense matching
+        function getEnglishTenseTranslation(verb, pronoun, tense) {
+            const cleanVerb = verb.endsWith("se") ? verb.slice(0, -2) : verb;
+            const t = englishTranslations[cleanVerb];
+            if (!t) return cleanVerb;
+            if (tense === 'past') return t.past;
+            if (tense === 'future') return t.future;
+            if (tense === 'present') {
+                if (pronoun === 'él') {
+                    if (cleanVerb === 'hacer') return "does";
+                    return t.base + "s";
+                }
+                return t.base;
+            }
+            return t.base;
+        }
+
+
+        // --- 5. UI ACTIONS & RENDERING ---
+
+        // Core Page / Tab Navigation Controller
+        function showPage(page) {
+            const pages = ['learn', 'vocab', 'builder', 'quiz'];
+            
+            pages.forEach(p => {
+                const pageEl = document.getElementById(`page-${p}`);
+                if (pageEl) {
+                    if (p === page) {
+                        pageEl.classList.remove('hidden');
+                    } else {
+                        pageEl.classList.add('hidden');
+                    }
+                }
+                
+                const tabEl = document.getElementById(`tab-${p}`);
+                if (tabEl) {
+                    if (p === page) {
+                        tabEl.className = "px-5 py-2.5 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap text-sm md:text-base shadow-sm";
+                    } else {
+                        tabEl.className = "px-5 py-2.5 rounded-full font-bold transition-all text-orange-400 btn-tap text-sm md:text-base";
+                    }
+                }
+            });
+
+            // Trigger dynamic rendering when switching tabs
+            if (page === 'learn') {
+                renderCategorySelector();
+                renderLearn();
+            } else if (page === 'vocab') {
+                renderVocabCategories();
+                renderVocabExplorer();
+            } else if (page === 'builder') {
+                initBuilder();
+            } else if (page === 'quiz') {
+                renderQuizHub();
+            }
+        }
+
+        // VERB ROOM TAB CONTROLLER
         function setTense(tense) {
             currentTense = tense;
-            const btnPresent = document.getElementById('btn-tense-present');
-            const btnPast = document.getElementById('btn-tense-past');
-            
-            if (tense === 'present') {
-                btnPresent.className = "px-5 py-2 rounded-full font-bold text-sm transition-all bg-orange-400 text-white btn-tap";
-                btnPast.className = "px-5 py-2 rounded-full font-bold text-sm transition-all text-slate-500 btn-tap";
-            } else {
-                btnPast.className = "px-5 py-2 rounded-full font-bold text-sm transition-all bg-orange-400 text-white btn-tap";
-                btnPresent.className = "px-5 py-2 rounded-full font-bold text-sm transition-all text-slate-500 btn-tap";
-            }
+            const tenses = ['present', 'past', 'future'];
+            tenses.forEach(t => {
+                const btn = document.getElementById(`btn-tense-${t}`);
+                if (t === tense) {
+                    btn.className = "px-4 py-2 rounded-full font-bold text-xs md:text-sm transition-all bg-orange-400 text-white btn-tap";
+                } else {
+                    btn.className = "px-4 py-2 rounded-full font-bold text-xs md:text-sm transition-all text-slate-500 btn-tap";
+                }
+            });
             renderLearn();
         }
 
-        // --- UI Navegación ---
-        function showPage(page) {
-            document.getElementById('page-learn').classList.toggle('hidden', page !== 'learn');
-            document.getElementById('page-quiz').classList.toggle('hidden', page !== 'quiz');
-            
-            const tabL = document.getElementById('tab-learn');
-            const tabQ = document.getElementById('tab-quiz');
-            
-            if(page === 'learn') {
-                tabL.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap";
-                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400 btn-tap";
-            } else {
-                tabQ.className = "px-6 py-2 rounded-full font-bold transition-all bg-orange-400 text-white btn-tap";
-                tabL.className = "px-6 py-2 rounded-full font-bold transition-all text-orange-400 btn-tap";
-            }
+        function filterVerbs() {
+            const q = document.getElementById('search-input').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#verb-grid > div');
+            cards.forEach(card => {
+                const spanish = card.dataset.verbname.toLowerCase();
+                const english = card.dataset.verbtrans ? card.dataset.verbtrans.toLowerCase() : '';
+                const matches = spanish.includes(q) || english.includes(q);
+                card.classList.toggle('hidden', !matches);
+            });
         }
 
-        // --- Renderizado de tarjetas de aprendizaje ---
+        function renderCategorySelector() {
+            const grid = document.getElementById('category-selector-grid');
+            let allActive = currentCategoryFilter === 'all' ? 'ring-4 ring-orange-400' : '';
+            let html = `
+                <div onclick="selectCategoryFilter('all')" class="bg-white p-4 rounded-2xl shadow-sm border-2 border-orange-100 cursor-pointer flex items-center gap-3 card-pop ${allActive}">
+                    <span class="text-3xl">🌎</span>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm leading-none">All Verbs</h4>
+                        <span class="text-[10px] text-slate-400">${allVerbsFlat.length} verbs</span>
+                    </div>
+                </div>
+            `;
+            categories.forEach(cat => {
+                const isActive = currentCategoryFilter === cat.id ? 'ring-4 ring-orange-400' : '';
+                html += `
+                    <div onclick="selectCategoryFilter('${cat.id}')" class="bg-white p-4 rounded-2xl shadow-sm border-2 border-slate-100 cursor-pointer flex items-center gap-3 card-pop ${isActive}">
+                        <span class="text-3xl">${cat.subtitle.split(' ').pop()}</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm leading-none">${cat.name}</h4>
+                            <span class="text-[10px] text-slate-400">${cat.verbs.length} verbs</span>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function selectCategoryFilter(catId) {
+            currentCategoryFilter = catId;
+            renderCategorySelector();
+            renderLearn();
+        }
+
         function renderLearn() {
             const grid = document.getElementById('verb-grid');
-            grid.innerHTML = verbs.map(v => {
-                const dataset = currentTense === 'present' ? v.present : v.past;
+            if (!grid) return;
+            let list = (currentCategoryFilter === 'all') ? allVerbsFlat : categories.find(c => c.id === currentCategoryFilter).verbs;
+            grid.innerHTML = list.map(v => {
+                const pronouns = ['yo', 'tú', 'él', 'nosotros', 'ustedes', 'ellos'];
                 return `
-                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 ${v.border} card-pop">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-3">
-                                <span class="text-4xl">${v.emoji}</span>
-                                <h3 class="text-2xl font-bold ${v.text} uppercase tracking-wide">${v.word}</h3>
-                                <span class="text-xs px-2 py-1 rounded-full bg-slate-100 font-bold text-slate-500 uppercase">
-                                    ${currentTense === 'present' ? 'Presente' : 'Pasado'}
-                                </span>
-                            </div>
-                            <button onclick="speak('${v.word}')" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-orange-100 hover:text-orange-600 transition-colors">
-                                <i class="fas fa-volume-up"></i>
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            ${Object.entries(dataset).map(([p, c]) => `
-                                <div onclick="speak('${c}')" class="${v.color} p-2 px-3 rounded-xl cursor-pointer hover:opacity-85 active:scale-95 transition-all flex flex-col shadow-sm border border-slate-100">
-                                    <span class="text-[10px] uppercase font-bold text-slate-400">${p}</span>
-                                    <span class="text-md font-semibold text-slate-700">${c}</span>
+                    <div data-verbname="${v.word}" data-verbtrans="${v.trans}" class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-100 card-pop flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-3xl">${v.emoji}</span>
+                                    <div>
+                                        <h3 class="text-xl font-bold uppercase tracking-wide leading-none">${v.word}</h3>
+                                        <span class="text-[10px] text-slate-400 font-bold">${v.tag}</span>
+                                    </div>
                                 </div>
-                            `).join('')}
+                                <button onclick="speak('${v.word}')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-orange-100 hover:text-orange-600 transition-colors btn-tap">
+                                    <i class="fas fa-volume-up text-sm"></i>
+                                </button>
+                            </div>
+                            <div class="flex gap-2 items-center mb-4">
+                                <span class="inline-block text-[9px] font-bold px-2 py-0.5 rounded-full uppercase bg-orange-100 text-orange-800">${currentTense}</span>
+                                <span class="text-xs italic text-slate-400 capitalize">(${v.trans})</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${pronouns.map(p => {
+                                    const conj = conjugate(v.word, currentTense, p);
+                                    return `
+                                        <div onclick="speak('${conj}')" class="bg-slate-50 p-2 px-3 rounded-xl cursor-pointer hover:bg-orange-50 border border-transparent hover:border-orange-100 active:scale-95 transition-all flex flex-col shadow-sm">
+                                            <span class="text-[9px] uppercase font-bold text-slate-400">${p}</span>
+                                            <span class="text-sm font-semibold text-slate-700 leading-tight">${conj}</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        // --- Motor del Quiz (Únicamente en Presente para Nicky) ---
-        let qIndex = 0;
-        let qScore = 0;
-        let questions = [];
-
-        function initQuiz() {
-            qIndex = 0;
-            qScore = 0;
-            questions = [];
-            
-            for(let i=0; i<10; i++) {
-                const verb = verbs[Math.floor(Math.random() * verbs.length)];
-                const pronouns = Object.keys(verb.present);
-                const p = pronouns[Math.floor(Math.random() * pronouns.length)];
-                const correct = verb.present[p];
-                
-                let opts = [correct];
-                while(opts.length < 3) {
-                    const rV = verbs[Math.floor(Math.random() * verbs.length)];
-                    const rP = Object.keys(rV.present)[Math.floor(Math.random() * pronouns.length)];
-                    const w = rV.present[rP];
-                    if(!opts.includes(w)) opts.push(w);
-                }
-                
-                questions.push({
-                    q: `En PRESENTE: ${p.toUpperCase()} _________ (${verb.word})`,
-                    correct: correct,
-                    options: opts.sort(() => Math.random() - 0.5)
-                });
-            }
-
-            document.getElementById('quiz-start').classList.add('hidden');
-            document.getElementById('quiz-end').classList.add('hidden');
-            document.getElementById('quiz-game').classList.remove('hidden');
-            updateQuestion();
+        // VOCABULARY TAB ROOMS
+        function renderVocabCategories() {
+            const container = document.getElementById('vocab-category-tabs');
+            if(!container) return;
+            let html = `
+                <button onclick="setVocabCategory('all')" class="flex-shrink-0 px-4 py-2 rounded-full font-bold text-xs border-2 btn-tap transition-all ${activeVocabCategory === 'all' ? 'bg-orange-400 border-orange-500 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600'}">
+                    🌎 All Nouns
+                </button>
+            `;
+            vocabCategories.forEach(cat => {
+                const isActive = activeVocabCategory === cat.id;
+                html += `
+                    <button onclick="setVocabCategory('${cat.id}')" class="flex-shrink-0 px-4 py-2 rounded-full font-bold text-xs border-2 btn-tap transition-all ${isActive ? 'bg-orange-400 border-orange-500 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600'}">
+                        ${cat.subtitle}
+                    </button>
+                `;
+            });
+            container.innerHTML = html;
         }
 
-        function updateQuestion() {
-            const data = questions[qIndex];
-            document.getElementById('q-progress').innerText = `Pregunta ${qIndex + 1}/10`;
-            document.getElementById('q-score').innerText = `Puntos: ${qScore}`;
-            document.getElementById('q-text').innerText = data.q;
-            
-            const optContainer = document.getElementById('q-options');
-            optContainer.innerHTML = '';
-            
-            data.options.forEach(o => {
-                const b = document.createElement('button');
-                b.className = "w-full py-4 px-6 rounded-2xl border-2 border-slate-100 font-bold text-lg hover:border-orange-400 hover:bg-orange-50 transition-all text-slate-600 btn-tap";
-                b.innerText = o;
-                b.onclick = () => check(o, b);
-                optContainer.appendChild(b);
+        function setVocabCategory(catId) {
+            activeVocabCategory = catId;
+            renderVocabCategories();
+            renderVocabExplorer();
+        }
+
+        function renderVocabExplorer() {
+            const grid = document.getElementById('vocab-grid');
+            if (!grid) return;
+            let list = (activeVocabCategory === 'all') ? allNounsFlat : vocabCategories.find(c => c.id === activeVocabCategory).nouns;
+
+            grid.innerHTML = list.map(n => {
+                const art = getCorrectArticle(n);
+                const genderLabel = n.gender === "M" ? "Masculine" : "Feminine";
+                const numLabel = n.plural ? "Plural" : "Singular";
+                return `
+                    <div onclick="speak('${art} ${n.word}')" data-vocabword="${n.word}" data-vocabtrans="${n.trans}" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-orange-50 hover:border-orange-300 card-pop cursor-pointer flex flex-col items-center text-center space-y-2 relative">
+                        <span class="text-4xl block">${n.emoji}</span>
+                        <div class="leading-none">
+                            <span class="text-[10px] text-orange-400 font-bold uppercase mr-1">${art}</span>
+                            <span class="font-bold text-slate-700 capitalize text-sm">${n.word}</span>
+                        </div>
+                        <span class="text-xs text-slate-400 italic font-medium leading-none">(${n.trans})</span>
+                        <span class="text-[9px] px-2 py-0.5 rounded-full bg-slate-50 text-slate-400 font-semibold uppercase tracking-wider">${genderLabel} • ${numLabel}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterVocab() {
+            const q = document.getElementById('vocab-search').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#vocab-grid > div');
+            cards.forEach(card => {
+                const word = card.dataset.vocabword.toLowerCase();
+                const trans = card.dataset.vocabtrans.toLowerCase();
+                card.classList.toggle('hidden', !(word.includes(q) || trans.includes(q)));
             });
         }
 
-        function check(val, btn) {
-            const correct = questions[qIndex].correct;
-            const buttons = document.querySelectorAll('#q-options button');
-            buttons.forEach(b => b.disabled = true);
 
-            if(val === correct) {
-                qScore++;
-                btn.classList.replace('border-slate-100', 'border-green-500');
-                btn.classList.add('bg-green-50', 'text-green-700');
-                speak("¡Excelente!");
+        // --- 6. SENTENCE BUILDER SANDBOX ---
+        function initBuilder() {
+            const tabsContainer = document.getElementById('builder-category-tabs');
+            if(!tabsContainer) return;
+            tabsContainer.innerHTML = categories.map(cat => {
+                const isActive = cat.id === activeBuilderCategory.id;
+                const activeStyle = isActive ? 'bg-orange-500 text-white border-orange-600 scale-105 shadow-sm' : 'bg-white text-slate-700 border-slate-200';
+                return `<button onclick="selectBuilderCategory('${cat.id}')" class="px-3 py-1.5 rounded-full border-2 font-bold text-xs transition-all btn-tap ${activeStyle}">${cat.name}</button>`;
+            }).join('');
+
+            const carousel = document.getElementById('builder-verb-carousel');
+            if(!carousel) return;
+            carousel.innerHTML = activeBuilderCategory.verbs.map(v => {
+                const isActive = v.word === activeBuilderVerb.word;
+                const activeStyle = isActive ? 'bg-orange-500 text-white scale-105 border-orange-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200';
+                return `
+                    <button onclick="selectBuilderVerb('${v.word}')" class="flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-2xl border-2 font-bold text-sm transition-all btn-tap ${activeStyle}">
+                        <span>${v.emoji}</span>
+                        <span class="capitalize">${v.word}</span>
+                    </button>
+                `;
+            }).join('');
+
+            renderBuilderBanks();
+            updateBuilderBoard();
+        }
+
+        function selectBuilderCategory(catId) {
+            activeBuilderCategory = categories.find(c => c.id === catId);
+            activeBuilderVerb = activeBuilderCategory.verbs[0];
+            builderConjugation = null;
+            initBuilder();
+        }
+
+        function selectBuilderVerb(verbName) {
+            activeBuilderVerb = activeBuilderCategory.verbs.find(v => v.word === verbName);
+            builderConjugation = null; 
+            initBuilder();
+        }
+
+        function renderBuilderBanks() {
+            const advBank = document.getElementById('bank-adverbs');
+            if(!advBank) return;
+            advBank.innerHTML = adverbsList.map(adv => {
+                const isSelected = builderAdverb && builderAdverb.word === adv.word;
+                const activeStyle = isSelected ? 'bg-rose-500 text-white scale-105 border-rose-600 shadow-sm' : 'bg-white text-slate-700 border-rose-100 hover:bg-rose-50';
+                return `<button onclick="selectBlock('adverb', '${adv.word}')" class="px-4 py-2 rounded-2xl border-2 font-semibold text-sm transition-all btn-tap ${activeStyle}">${adv.word}</button>`;
+            }).join('');
+
+            const subBank = document.getElementById('bank-subjects');
+            const subjects = ["yo", "tú", "él", "nosotros", "ustedes", "ellos"];
+            subBank.innerHTML = subjects.map(sub => {
+                const isSelected = builderSubject === sub;
+                const activeStyle = isSelected ? 'bg-emerald-500 text-white scale-105 border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-emerald-100 hover:bg-emerald-50';
+                return `<button onclick="selectBlock('subject', '${sub}')" class="px-4 py-2 rounded-2xl border-2 font-semibold text-sm transition-all btn-tap ${activeStyle}">${sub}</button>`;
+            }).join('');
+
+            const conjBank = document.getElementById('bank-conjugations');
+            const verbObj = activeBuilderVerb;
+            
+            const basics = [
+                conjugate(verbObj.word, "present", "yo"),
+                conjugate(verbObj.word, "present", "nosotros"),
+                conjugate(verbObj.word, "present", "ellos"),
+                conjugate(verbObj.word, "past", "yo"),
+                conjugate(verbObj.word, "past", "tú"),
+                conjugate(verbObj.word, "past", "él"),
+                conjugate(verbObj.word, "future", "yo"),
+                conjugate(verbObj.word, "future", "él"),
+                conjugate(verbObj.word, "future", "ustedes")
+            ];
+            
+            if (builderAdverb && builderSubject) {
+                const targetTense = builderAdverb.tense;
+                const targetForm = conjugate(verbObj.word, targetTense, builderSubject);
+                if (!basics.includes(targetForm)) {
+                    basics.push(targetForm);
+                }
+            }
+
+            const uniqueBasics = Array.from(new Set(basics));
+            conjBank.innerHTML = uniqueBasics.map(conj => {
+                const isSelected = builderConjugation === conj;
+                const activeStyle = isSelected ? 'bg-indigo-500 text-white scale-105 border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-indigo-100 hover:bg-indigo-50';
+                return `<button onclick="selectBlock('conjugation', '${conj}')" class="px-4 py-2 rounded-2xl border-2 font-semibold text-sm transition-all btn-tap ${activeStyle}">${conj}</button>`;
+            }).join('');
+        }
+
+        function selectBlock(type, value) {
+            if (type === 'adverb') {
+                builderAdverb = adverbsList.find(a => a.word === value);
+            } else if (type === 'subject') {
+                builderSubject = value;
+            } else if (type === 'conjugation') {
+                builderConjugation = value;
+            }
+            speak(value);
+            renderBuilderBanks();
+            updateBuilderBoard();
+        }
+
+        function clearSlot(type) {
+            if (type === 'adverb') builderAdverb = null;
+            if (type === 'subject') builderSubject = null;
+            if (type === 'verb') builderConjugation = null;
+            renderBuilderBanks();
+            updateBuilderBoard();
+        }
+
+        function resetBuilder() {
+            builderAdverb = null;
+            builderSubject = null;
+            builderConjugation = null;
+            const fb = document.getElementById('builder-feedback');
+            if(fb) fb.classList.add('hidden');
+            renderBuilderBanks();
+            updateBuilderBoard();
+        }
+
+        function updateBuilderBoard() {
+            const slotAdv = document.getElementById('slot-adverb');
+            const slotSub = document.getElementById('slot-subject');
+            const slotVerb = document.getElementById('slot-verb');
+            const translationEl = document.getElementById('builder-english-translation');
+
+            if(!slotAdv || !slotSub || !slotVerb) return;
+
+            if (builderAdverb) {
+                slotAdv.innerText = builderAdverb.word;
+                slotAdv.className = "min-w-[140px] md:min-w-[180px] h-14 md:h-18 flex items-center justify-center border-2 border-rose-400 bg-rose-50 text-rose-700 rounded-2xl cursor-pointer hover:bg-rose-100 transition-all text-sm md:text-lg px-4 font-bold";
             } else {
-                btn.classList.replace('border-slate-100', 'border-red-500');
-                btn.classList.add('bg-red-50', 'text-red-700');
-                speak("Incorrecto");
-                buttons.forEach(b => {
-                    if(b.innerText === correct) b.classList.add('bg-green-50', 'border-green-200', 'text-green-600');
+                slotAdv.innerText = "[ When? ]";
+                slotAdv.className = "min-w-[140px] md:min-w-[180px] h-14 md:h-18 flex items-center justify-center border-2 border-dashed border-rose-300 rounded-2xl bg-white text-rose-600 cursor-pointer hover:bg-rose-50 transition-all text-sm md:text-lg px-4 font-semibold";
+            }
+
+            if (builderSubject) {
+                slotSub.innerText = builderSubject;
+                slotSub.className = "min-w-[100px] md:min-w-[120px] h-14 md:h-18 flex items-center justify-center border-2 border-emerald-400 bg-emerald-50 text-emerald-700 rounded-2xl cursor-pointer hover:bg-emerald-100 transition-all text-sm md:text-lg px-4 font-bold";
+            } else {
+                slotSub.innerText = "[ Who? ]";
+                slotSub.className = "min-w-[100px] md:min-w-[120px] h-14 md:h-18 flex items-center justify-center border-2 border-dashed border-emerald-300 rounded-2xl bg-white text-emerald-600 cursor-pointer hover:bg-emerald-50 transition-all text-sm md:text-lg px-4 font-semibold";
+            }
+
+            if (builderConjugation) {
+                slotVerb.innerText = builderConjugation;
+                slotVerb.className = "min-w-[140px] md:min-w-[180px] h-14 md:h-18 flex items-center justify-center border-2 border-indigo-400 bg-indigo-50 text-indigo-700 rounded-2xl cursor-pointer hover:bg-indigo-100 transition-all text-sm md:text-lg px-4 font-bold";
+            } else {
+                slotVerb.innerText = "[ Action ]";
+                slotVerb.className = "min-w-[140px] md:min-w-[180px] h-14 md:h-18 flex items-center justify-center border-2 border-dashed border-indigo-300 rounded-2xl bg-white text-indigo-600 cursor-pointer hover:bg-indigo-50 transition-all text-sm md:text-lg px-4 font-semibold";
+            }
+
+            if (builderAdverb && builderSubject && builderConjugation) {
+                const explanation = analyzeSentence();
+                translationEl.innerText = explanation.detailTrans || "Check sentence to get translation!";
+            } else {
+                translationEl.innerText = "Complete your construction to view English translations!";
+            }
+        }
+
+        function checkBuilderSentence() {
+            const feedback = document.getElementById('builder-feedback');
+            if(!feedback) return;
+            if (!builderAdverb || !builderSubject || !builderConjugation) {
+                feedback.classList.remove('hidden');
+                feedback.className = "mt-6 p-5 rounded-2xl text-center border-2 bg-amber-50 border-amber-300 text-amber-800 font-bold";
+                feedback.innerHTML = "⚠️ Build your complete sentence first! Choose a Time Clue, a Person, and an Action.";
+                speak("Completa la oración");
+                return;
+            }
+            const analysis = analyzeSentence();
+            feedback.classList.remove('hidden');
+            if (analysis.success) {
+                feedback.className = "mt-6 p-5 rounded-2xl text-center border-2 bg-green-50 border-green-300 text-green-800 shadow-sm";
+                feedback.innerHTML = `
+                    <h4 class="font-bold text-lg mb-1">${analysis.msg}</h4>
+                    <p class="text-sm mb-2">${analysis.detail}</p>
+                    <div class="bg-white px-4 py-2 rounded-xl inline-block font-mono text-sm border border-green-100 text-green-700 font-semibold">${analysis.detailTrans}</div>
+                `;
+                speakBuilderSentence();
+            } else {
+                feedback.className = "mt-6 p-5 rounded-2xl text-center border-2 bg-red-50 border-red-300 text-red-800";
+                feedback.innerHTML = `
+                    <h4 class="font-bold text-lg mb-1">${analysis.msg}</h4>
+                    <p class="text-sm mb-2">${analysis.detail}</p>
+                    <div class="bg-white/80 px-4 py-2 rounded-xl inline-block font-mono text-xs border border-red-100 text-red-600 italic font-medium">Meaning: ${analysis.detailTrans}</div>
+                `;
+                speak("inténtalo de nuevo");
+            }
+        }
+
+        function speakBuilderSentence() {
+            if (builderAdverb && builderSubject && builderConjugation) {
+                speak(`${builderAdverb.word}, ${builderSubject} ${builderConjugation}`);
+            } else {
+                speak("Construye una oración primero");
+            }
+        }
+
+        function analyzeSentence() {
+            if (!builderAdverb || !builderSubject || !builderConjugation) return null;
+            const verbObj = activeBuilderVerb;
+            let conjDetails = null;
+
+            for (let t of ['present', 'past', 'future']) {
+                for (let p of ['yo', 'tú', 'él', 'nosotros', 'ustedes', 'ellos']) {
+                    if (conjugate(verbObj.word, t, p) === builderConjugation) {
+                        conjDetails = { tense: t, pronoun: p };
+                        break;
+                    }
+                }
+                if (conjDetails) break;
+            }
+
+            if (!conjDetails) {
+                return { success: false, msg: "Whoops!", detail: "That verb conjugation doesn't seem to belong to the selected verb." };
+            }
+
+            const tenseMatch = (conjDetails.tense === builderAdverb.tense);
+            const pronounMatch = (conjDetails.pronoun === builderSubject || (builderSubject === 'ellos' && conjDetails.pronoun === 'ustedes') || (builderSubject === 'ustedes' && conjDetails.pronoun === 'ellos'));
+
+            let tPronoun = builderSubject === 'yo' ? 'I' : 
+                          builderSubject === 'tú' ? 'you' : 
+                          builderSubject === 'él' ? 'he/she' : 
+                          builderSubject === 'nosotros' ? 'we' : 
+                          builderSubject === 'ustedes' ? 'you all' : 'they';
+
+            const verbTranslation = getEnglishTenseTranslation(verbObj.word, builderSubject, conjDetails.tense);
+            const detailTrans = `"${builderAdverb.trans}, ${tPronoun} ${verbTranslation}."`;
+
+            if (tenseMatch && pronounMatch) {
+                return {
+                    success: true,
+                    msg: `¡Perfecto, Nicky! 🎉`,
+                    detail: `Awesome job! Both the timing and the person are grammatically correct.`,
+                    detailTrans: detailTrans
+                };
+            }
+
+            let detailMsg = "";
+            if (!tenseMatch && !pronounMatch) {
+                detailMsg = `Mix-up! 😮 <b>"${builderConjugation}"</b> is the <b>${conjDetails.tense}</b> form for <b>"${conjDetails.pronoun}"</b>. But you selected <b>"${builderSubject}"</b> and the <b>${builderAdverb.tense}</b> time clue <i>"${builderAdverb.word}"</i>.`;
+            } else if (!tenseMatch) {
+                detailMsg = `Time clash! ⏰ <b>"${builderConjugation}"</b> is in the <b>${conjDetails.tense}</b>. But your time clue <b>"${builderAdverb.word}"</b> refers to the <b>${builderAdverb.tense}</b>. Try matching the times!`;
+            } else if (!pronounMatch) {
+                detailMsg = `Subject mismatch! 👥 <b>"${builderConjugation}"</b> is used for <b>"${conjDetails.pronoun}"</b>. But you selected <b>"${builderSubject}"</b>. Look for the conjugation form for <b>"${builderSubject}"</b>!`;
+            }
+
+            return {
+                success: false,
+                msg: `Nearly there, Nicky! Let's check:`,
+                detail: detailMsg,
+                detailTrans: detailTrans
+            };
+        }
+
+        function toggleGuide() {
+            const content = document.getElementById('guide-content');
+            const arrow = document.getElementById('guide-arrow');
+            if(!content || !arrow) return;
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden');
+            if (isHidden) arrow.classList.add('rotate-180');
+            else arrow.classList.remove('rotate-180');
+        }
+
+
+        // --- 7. NICKY'S 16 SPECIALIZED QUIZ SYSTEM ---
+
+        function getHighScore(quizId) {
+            return safeStorage.getItem(`high_score_${quizId}`) || 0;
+        }
+
+        function saveHighScore(quizId, score) {
+            const currentHigh = parseInt(getHighScore(quizId));
+            if(score > currentHigh) {
+                safeStorage.setItem(`high_score_${quizId}`, score);
+                return true; // New High Score set!
+            }
+            return false;
+        }
+
+        function renderQuizHub() {
+            const grid = document.getElementById('quiz-hub-grid');
+            if(!grid) return;
+            grid.innerHTML = quizzesList.map(q => {
+                const highScore = getHighScore(q.id);
+                const scoreBg = highScore == 20 ? 'bg-yellow-100 border-yellow-300' : 'bg-slate-50 border-slate-100';
+                const scoreText = highScore == 20 ? '🏆 20 / 20' : `Best: ${highScore} / 20`;
+                
+                return `
+                    <div class="bg-white rounded-3xl p-5 border-2 border-slate-100 shadow-sm flex flex-col justify-between card-pop">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-3xl p-2 rounded-2xl ${q.color} text-white">${q.icon}</span>
+                                <span class="text-[10px] text-slate-400 font-extrabold uppercase">Quiz ${q.num}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-800 leading-tight">${q.title}</h3>
+                            <p class="text-xs text-slate-400 mt-1 mb-3">${q.desc}</p>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="px-3 py-1.5 rounded-xl border flex justify-between items-center text-xs font-bold text-slate-600 ${scoreBg}">
+                                <span>High Score:</span>
+                                <span>${scoreText}</span>
+                            </div>
+                            <button onclick="startQuiz('${q.id}')" class="w-full py-2.5 rounded-xl bg-orange-400 hover:bg-orange-500 text-white font-bold text-xs btn-tap transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fas fa-play"></i> Start Quiz
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Dynamically creates 20 high-quality quizzes safely
+        function generate20Questions(quizId) {
+            const questions = [];
+            const tenses = ['present', 'past', 'future'];
+            const pronouns = ['yo', 'tú', 'él', 'nosotros', 'ustedes', 'ellos'];
+            
+            let filteredNouns = [];
+            let filteredVerbs = [];
+            
+            // Filters based on Quiz ID Selection
+            if (quizId === 'vocab_icecream') filteredNouns = allNounsFlat.filter(n => n.categoryId === 'icecream_shop');
+            else if (quizId === 'vocab_machines') filteredNouns = allNounsFlat.filter(n => n.categoryId === 'machines_tools' || n.categoryId === 'truck_parts');
+            else if (quizId === 'vocab_money') filteredNouns = allNounsFlat.filter(n => n.categoryId === 'sales_finance_nouns');
+            else if (quizId === 'vocab_cleaning') filteredNouns = allNounsFlat.filter(n => n.categoryId === 'cleaning_supplies' || n.categoryId === 'packaging_utensils');
+            else if (quizId === 'vocab_safety') filteredNouns = allNounsFlat.filter(n => n.categoryId === 'safety_tools' || n.categoryId === 'events_settings');
+            
+            if (quizId === 'verbs_service') filteredVerbs = allVerbsFlat.filter(v => v.categoryId === 'customer_service' || v.categoryId === 'communication');
+            else if (quizId === 'verbs_sales_kitchen') filteredVerbs = allVerbsFlat.filter(v => v.categoryId === 'sales_finance' || v.categoryId === 'kitchen_food');
+            else if (quizId === 'verbs_driving_routine') filteredVerbs = allVerbsFlat.filter(v => v.categoryId === 'driving_vehicles');
+            else if (quizId === 'verbs_cleaning_schedules') filteredVerbs = allVerbsFlat.filter(v => v.categoryId === 'cleaning_house' || v.categoryId === 'schedules_time');
+            else if (quizId === 'verbs_basics') filteredVerbs = allVerbsFlat.filter(v => v.categoryId === 'basic_verbs');
+
+            // Construct 20 Questions
+            for (let i = 0; i < 20; i++) {
+                let prompt = '';
+                let translation = '';
+                let correctAns = '';
+                let optionsSet = new Set();
+                let chosenVerb = allVerbsFlat[Math.floor(Math.random() * allVerbsFlat.length)];
+                let chosenPronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
+                let chosenNoun = allNounsFlat[Math.floor(Math.random() * allNounsFlat.length)];
+
+                switch(quizId) {
+                    case 'present_tense':
+                        correctAns = conjugate(chosenVerb.word, 'present', chosenPronoun);
+                        prompt = `¿Cómo se conjuga: "${chosenPronoun}" (${chosenVerb.word}) en el Presente?`;
+                        translation = `"${chosenPronoun} [to ${chosenVerb.word}]" in Present tense?`;
+                        optionsSet.add(correctAns);
+                        optionsSet.add(conjugate(chosenVerb.word, 'past', chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, 'future', chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, 'present', pronouns.filter(p=>p!==chosenPronoun)[0]));
+                        break;
+
+                    case 'past_tense':
+                        correctAns = conjugate(chosenVerb.word, 'past', chosenPronoun);
+                        prompt = `¿Cómo se conjuga: "${chosenPronoun}" (${chosenVerb.word}) en el Pasado?`;
+                        translation = `"${chosenPronoun} [to ${chosenVerb.word}]" in Past preterite?`;
+                        optionsSet.add(correctAns);
+                        optionsSet.add(conjugate(chosenVerb.word, 'present', chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, 'future', chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, 'past', pronouns.filter(p=>p!==chosenPronoun)[0]));
+                        break;
+
+                    case 'future_tense':
+                        correctAns = conjugate(chosenVerb.word, 'future', chosenPronoun);
+                        prompt = `¿Cómo se conjuga: "${chosenPronoun}" (${chosenVerb.word}) en el Futuro?`;
+                        translation = `"${chosenPronoun} [to ${chosenVerb.word}]" in Simple Future?`;
+                        optionsSet.add(correctAns);
+                        optionsSet.add(conjugate(chosenVerb.word, 'present', chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, 'past', chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, 'future', pronouns.filter(p=>p!==chosenPronoun)[0]));
+                        break;
+
+                    case 'mixed_conjugation':
+                        const randomTense = tenses[Math.floor(Math.random() * 3)];
+                        const adverbListForTense = quizAdverbs[randomTense];
+                        const adverb = adverbListForTense[Math.floor(Math.random() * adverbListForTense.length)];
+                        
+                        correctAns = conjugate(chosenVerb.word, randomTense, chosenPronoun);
+                        prompt = `${adverb.word} ${chosenPronoun} _________ (${chosenVerb.word}).`;
+                        translation = `"${adverb.trans} ${chosenPronoun} [to ${chosenVerb.word}]."`;
+                        
+                        optionsSet.add(correctAns);
+                        optionsSet.add(conjugate(chosenVerb.word, tenses.filter(t=>t!==randomTense)[0], chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, tenses.filter(t=>t!==randomTense)[1], chosenPronoun));
+                        optionsSet.add(conjugate(chosenVerb.word, randomTense, pronouns.filter(p=>p!==chosenPronoun)[0]));
+                        break;
+
+                    case 'articles_match':
+                        correctAns = getCorrectArticle(chosenNoun);
+                        prompt = `¿Qué artículo acompaña a: "${chosenNoun.word}"?`;
+                        translation = `What article goes with "${chosenNoun.word}" (${chosenNoun.trans})?`;
+                        optionsSet.add("el");
+                        optionsSet.add("la");
+                        optionsSet.add("los");
+                        optionsSet.add("las");
+                        break;
+
+                    case 'gender_detector':
+                        correctAns = chosenNoun.gender === "M" ? "Masculino" : "Femenino";
+                        prompt = `¿Cuál es el género de: "${chosenNoun.word}"?`;
+                        translation = `What is the gender of "${chosenNoun.word}" (${chosenNoun.trans})?`;
+                        optionsSet.add("Masculino");
+                        optionsSet.add("Femenino");
+                        break;
+
+                    // Vocabulary matches (7 to 11)
+                    case 'vocab_icecream':
+                    case 'vocab_machines':
+                    case 'vocab_money':
+                    case 'vocab_cleaning':
+                    case 'vocab_safety':
+                        let safeNoun = filteredNouns[i % filteredNouns.length] || chosenNoun;
+                        correctAns = safeNoun.word;
+                        prompt = `¿Cómo se dice en español: "${safeNoun.trans}"?`;
+                        translation = `How do you say "${safeNoun.trans}" in Spanish?`;
+                        optionsSet.add(correctAns);
+                        
+                        while(optionsSet.size < 4) {
+                            const randN = filteredNouns[Math.floor(Math.random() * filteredNouns.length)] || chosenNoun;
+                            optionsSet.add(randN.word);
+                        }
+                        break;
+
+                    // Verb vocabulary meanings (12 to 16)
+                    case 'verbs_service':
+                    case 'verbs_sales_kitchen':
+                    case 'verbs_driving_routine':
+                    case 'verbs_cleaning_schedules':
+                    case 'verbs_basics':
+                        let safeVerb = filteredVerbs[i % filteredVerbs.length] || chosenVerb;
+                        correctAns = safeVerb.word;
+                        prompt = `¿Qué verbo significa: "${safeVerb.trans}"?`;
+                        translation = `Which Spanish verb means: "to ${safeVerb.trans}"?`;
+                        optionsSet.add(correctAns);
+                        
+                        while(optionsSet.size < 4) {
+                            const randV = filteredVerbs[Math.floor(Math.random() * filteredVerbs.length)] || chosenVerb;
+                            optionsSet.add(randV.word);
+                        }
+                        break;
+                }
+
+                let optionsArray = Array.from(optionsSet);
+                optionsArray.sort(() => Math.random() - 0.5);
+
+                questions.push({
+                    prompt: prompt,
+                    translation: translation,
+                    correct: correctAns,
+                    options: optionsArray
                 });
             }
 
-            setTimeout(() => {
-                qIndex++;
-                if(qIndex < 10) updateQuestion();
-                else finish();
-            }, 1600);
+            return questions;
         }
 
-        function finish() {
-            document.getElementById('quiz-game').classList.add('hidden');
-            document.getElementById('quiz-end').classList.remove('hidden');
-            document.getElementById('end-msg').innerText = `Nicky, ¡lograste ${qScore} de 10 puntos en Presente!`;
+        function startQuiz(quizId) {
+            activeQuizId = quizId;
+            activeQuizQuestions = generate20Questions(quizId);
+            activeQuestionIndex = 0;
+            activeScore = 0;
+            activeQuizAnswered = false;
+
+            const selection = document.getElementById('quiz-selection-screen');
+            const summary = document.getElementById('quiz-summary-screen');
+            const consoleEl = document.getElementById('quiz-game-console');
+
+            if(selection) selection.classList.add('hidden');
+            if(summary) summary.classList.add('hidden');
+            if(consoleEl) consoleEl.classList.remove('hidden');
+
+            const quizMeta = quizzesList.find(q => q.id === quizId);
+            const activeTitle = document.getElementById('q-active-title');
+            if(activeTitle && quizMeta) {
+                activeTitle.innerText = `${quizMeta.icon} ${quizMeta.title}`;
+            }
+
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            activeQuizAnswered = false;
+            const fbBar = document.getElementById('active-feedback-bar');
+            if (fbBar) fbBar.classList.add('hidden');
             
-            const icon = document.getElementById('end-icon');
-            if(qScore >= 9) icon.innerText = "🏆 ¡Súper Campeona!";
-            else if(qScore >= 7) icon.innerText = "⭐ ¡Muy buen trabajo!";
-            else icon.innerText = "💪 ¡Sigue practicando!";
+            const qData = activeQuizQuestions[activeQuestionIndex];
+            const scoreEl = document.getElementById('active-score');
+            if (scoreEl) scoreEl.innerText = `Score: ${activeScore} / 20`;
+            
+            const percent = ((activeQuestionIndex + 1) / 20) * 100;
+            const pBar = document.getElementById('active-progress-bar');
+            if (pBar) pBar.style.width = `${percent}%`;
+
+            const qText = document.getElementById('active-question-text');
+            const qTrans = document.getElementById('active-question-translation');
+            if(qText) qText.innerText = qData.prompt;
+            if(qTrans) qTrans.innerText = qData.translation;
+
+            const optionsBox = document.getElementById('active-answer-options');
+            if (optionsBox) {
+                optionsBox.innerHTML = '';
+                qData.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full py-3.5 px-6 rounded-2xl border-2 border-slate-100 font-bold text-base hover:border-orange-400 hover:bg-orange-50 transition-all text-slate-700 bg-white btn-tap text-left flex justify-between items-center";
+                    btn.innerHTML = `
+                        <span>${opt}</span>
+                        <button onclick="event.stopPropagation(); speak('${opt}')" class="text-slate-300 hover:text-orange-400 p-1.5 rounded-full hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-volume-up text-sm"></i>
+                        </button>
+                    `;
+                    btn.onclick = () => selectQuizAnswer(opt, btn);
+                    optionsBox.appendChild(btn);
+                });
+            }
+
+            speakActiveQuestion();
         }
 
-        window.onload = renderLearn;
+        function speakActiveQuestion() {
+            const qData = activeQuizQuestions[activeQuestionIndex];
+            if(qData) {
+                const speakText = qData.prompt.replace(/[()"?¿]/g, '');
+                speak(speakText);
+            }
+        }
+
+        function selectQuizAnswer(chosenVal, clickedBtn) {
+            if (activeQuizAnswered) return;
+            activeQuizAnswered = true;
+
+            const currentQuestion = activeQuizQuestions[activeQuestionIndex];
+            const feedbackBar = document.getElementById('active-feedback-bar');
+            if(feedbackBar) feedbackBar.classList.remove('hidden');
+
+            const optionButtons = document.querySelectorAll('#active-answer-options > button');
+            optionButtons.forEach(btn => btn.disabled = true); 
+
+            const isCorrect = (chosenVal === currentQuestion.correct);
+            if (isCorrect) {
+                activeScore++;
+                const activeScoreEl = document.getElementById('active-score');
+                if (activeScoreEl) activeScoreEl.innerText = `Score: ${activeScore} / 20`;
+                
+                clickedBtn.classList.replace('border-slate-100', 'border-green-500');
+                clickedBtn.classList.add('bg-green-50', 'text-green-800');
+                
+                if (feedbackBar) {
+                    feedbackBar.className = "mt-6 p-4 rounded-xl text-center border-2 bg-green-50 border-green-200 text-green-700 font-bold text-sm";
+                    feedbackBar.innerText = "🎉 ¡Excelente! Grammatically correct.";
+                }
+                speak("¡Excelente!");
+            } else {
+                clickedBtn.classList.replace('border-slate-100', 'border-red-500');
+                clickedBtn.classList.add('bg-red-50', 'text-red-800');
+                
+                if (feedbackBar) {
+                    feedbackBar.className = "mt-6 p-4 rounded-xl text-center border-2 bg-red-50 border-red-200 text-red-700 font-bold text-sm";
+                    feedbackBar.innerHTML = `😢 Incorrecto. Correct answer is: <b>"${currentQuestion.correct}"</b>`;
+                }
+                
+                optionButtons.forEach(btn => {
+                    const labelSpan = btn.querySelector('span');
+                    if (labelSpan && labelSpan.innerText === currentQuestion.correct) {
+                        btn.classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+                    }
+                });
+                speak("Incorrecto");
+            }
+
+            setTimeout(() => {
+                activeQuestionIndex++;
+                if (activeQuestionIndex < 20) {
+                    loadQuizQuestion();
+                } else {
+                    showQuizSummary();
+                }
+            }, 2500);
+        }
+
+        function showQuizSummary() {
+            const consoleEl = document.getElementById('quiz-game-console');
+            const summary = document.getElementById('quiz-summary-screen');
+            if (consoleEl) consoleEl.classList.add('hidden');
+            if (summary) summary.classList.remove('hidden');
+
+            const isNewHigh = saveHighScore(activeQuizId, activeScore);
+            
+            const summaryRatio = document.getElementById('summary-score-ratio');
+            if (summaryRatio) summaryRatio.innerText = `${activeScore} / 20`;
+            
+            const highAlert = document.getElementById('summary-highscore-alert');
+            if(highAlert) {
+                if(isNewHigh) {
+                    highAlert.innerText = "🎉 New Personal High Score!";
+                    highAlert.classList.remove('hidden');
+                } else {
+                    highAlert.classList.add('hidden');
+                }
+            }
+
+            const trophyEmoji = document.getElementById('summary-trophy-emoji');
+            const headline = document.getElementById('summary-headline');
+            const subtext = document.getElementById('summary-detail-text');
+
+            if(activeScore === 20) {
+                if(trophyEmoji) trophyEmoji.innerText = "👑";
+                if(headline) headline.innerText = "Golden Perfect Score!";
+                if(subtext) subtext.innerText = "Incredible job, Nicky! You conjugated and translated every single question flawlessly!";
+                speak("¡Eres brillante! Puntuación perfecta.");
+            } else if(activeScore >= 16) {
+                if(trophyEmoji) trophyEmoji.innerText = "🥈";
+                if(headline) headline.innerText = "Spanish Expert!";
+                if(subtext) subtext.innerText = "Fantastic command of this theme! Almost perfect.";
+                speak("Excelente trabajo, Nicky.");
+            } else if(activeScore >= 10) {
+                if(trophyEmoji) trophyEmoji.innerText = "🥉";
+                if(headline) headline.innerText = "Keep Rising!";
+                if(subtext) subtext.innerText = "Good progress. With a bit of review, you will master it!";
+                speak("Buen intento.");
+            } else {
+                if(trophyEmoji) trophyEmoji.innerText = "💪";
+                if(headline) headline.innerText = "Practice makes Perfect!";
+                if(subtext) subtext.innerText = "Take another look at the grammar guidelines and try again.";
+                speak("Sigue practicando.");
+            }
+        }
+
+        function restartActiveQuiz() {
+            startQuiz(activeQuizId);
+        }
+
+        function exitActiveQuiz() {
+            activeQuizId = null;
+            const consoleEl = document.getElementById('quiz-game-console');
+            const summary = document.getElementById('quiz-summary-screen');
+            const selection = document.getElementById('quiz-selection-screen');
+
+            if (consoleEl) consoleEl.classList.add('hidden');
+            if (summary) summary.classList.add('hidden');
+            if (selection) selection.classList.remove('hidden');
+            renderQuizHub();
+        }
+
+
+        // --- 8. WINDOW LOAD INITIALIZER ---
+        window.onload = () => {
+            // Initialize directly by going to learn tab so that all CSS state triggers perfectly
+            showPage('learn');
+        };
     </script>
 </body>
 </html>
